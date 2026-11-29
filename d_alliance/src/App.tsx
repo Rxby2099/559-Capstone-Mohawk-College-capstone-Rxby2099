@@ -19,6 +19,7 @@ import TeamsPage from './pages/TeamsPage/teams-page'
 import CardsPage from './pages/CardsPage/cards-page'
 import ProfilePage from './pages/ProfilePage/profile-page'
 import CharacterPage from './pages/CharacterPage/character-page'
+import AdminPage from './pages/AdminPage/admin-page'
 function App() {
 
   return (
@@ -61,6 +62,10 @@ function App() {
 
             <Route path = "/admin/characters/:id/edit" element ={
               <AdminRouteLock><AddCharacterPage/></AdminRouteLock>
+            }/>
+
+            <Route path = "/users" element ={
+              <AdminRouteLock><AdminPage/></AdminRouteLock>
             }/>
 
         </Routes>

@@ -1,6 +1,7 @@
 import "./header.css"
 import starImage from '@/assets/1star.png';
 import {Link} from "react-router-dom"
+import { useAuth } from "@/context/AuthContext";
  
 /**
  * This page returns the header which contains the navbar to navigate through the different pages
@@ -8,6 +9,7 @@ import {Link} from "react-router-dom"
  * @returns The header to be used across all pages in Dokkan Alliance except log in.
  */
 export default function Header(){
+    const { isAdmin } = useAuth();
 
     return(
         <header>
@@ -21,6 +23,7 @@ export default function Header(){
                         <li><Link to= "/dashboard">Home</Link></li>
                         <li><Link to= "/cards">Cards</Link></li>
                         <li><Link to= "/teams">Teams</Link></li>
+                        {isAdmin && <li><Link to= "/users">Users</Link></li>}
                     </ul>
                 </nav>
             </div>
