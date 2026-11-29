@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import supabase from './supabase-backend';
+import supabase, { supabaseAdmin } from './supabase-backend';
 import dokkanDb from './lib/dokkan-db';
 import cardRouter from './routes/cards';
 import characterRouter from './routes/character';
@@ -72,7 +72,7 @@ app.post('/signup', async(req, resp) => {
     // Checks for an existing user in the table when inserting, and checks if there is an overall error when inserting
     if(insertError) {
         if(data.user?.id){
-            const {error: deleteError} = await supabase.auth.admin.deleteUser(data.user.id);
+            const {error: deleteError} = await supabaseAdmin.auth.admin.deleteUser(data.user.id);
             if(deleteError){
                 console.error('Failed to rollback auth user:', deleteError);
             }
