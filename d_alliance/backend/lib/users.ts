@@ -1,4 +1,4 @@
-import supabase, { supabaseAdmin } from "../supabase-backend";
+import { supabaseAdmin } from "../supabase-backend";
 
 export type User = {
     id: number;

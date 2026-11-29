@@ -1,5 +1,5 @@
-import { Router, Request } from "express";
-import { getUsers, type User } from '../lib/users'
+import { Router } from "express";
+import { getUsers} from '../lib/users'
 
 const userRouter = Router();
 

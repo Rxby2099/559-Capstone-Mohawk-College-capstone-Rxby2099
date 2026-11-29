@@ -4,6 +4,8 @@ import supabase, { supabaseAdmin } from './supabase-backend';
 import dokkanDb from './lib/dokkan-db';
 import cardRouter from './routes/cards';
 import characterRouter from './routes/character';
+import userRouter from './routes/users'
+import { requireAdmin } from './lib/require-admin';
 
 const PORT = process.env.PORT ?? 8000;
 const app = express();
@@ -12,6 +14,7 @@ app.use(cors({ origin: process.env.FRONTEND_URL ?? 'http://localhost:5173' }))
 app.use(express.json()) 
 app.use('/api/cards', cardRouter);
 app.use('/api/character', characterRouter);
+app.use('/api/users', requireAdmin, userRouter);
 
 /**
  * Handles the signup functionality
