@@ -1,10 +1,10 @@
 import Header from "@/components/header-&-footer/header"
 import Footer from "@/components/header-&-footer/footer"
-import { useState } from "react";
+// import { useState } from "react";
 
 export default function AdminPage(){
-    const [loading, setLoadnig] = useState(true);
-    const [error, setError] = useState <string | null>(null);
+    // const [loading, setLoadnig] = useState(true);
+    // const [error, setError] = useState <string | null>(null);
 
     return ( 
         <>
