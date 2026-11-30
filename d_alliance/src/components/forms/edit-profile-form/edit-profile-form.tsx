@@ -11,6 +11,8 @@ type EditProfileProps = {
     onUpdate: () => void;
 }
 
+type Msg = { type: 'error' | 'success'; text: string } | null;
+
 export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
 
     const { user } = useAuth();
@@ -21,7 +23,9 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
     const [showPassword, setShowPassword] = useState(false);
     const [showPassword2, setShowPassword2] = useState(false);
     const [showOldPassword, setShowOldPassword] = useState(false);
-
+    const [usernameMsg, setUsernameMsg] = useState<Msg | null>(null);
+    const [passMsg, setPassMsg] = useState<Msg | null>(null);
+    
     /**
      * Handles the submission of the edit profile form. Will update
      * the current user's username in the 'users' table to the value 
@@ -36,21 +40,47 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
      */
     async function handleSubmit(e: React.FormEvent){
         e.preventDefault();
+        setUsernameMsg(null);
 
         if (!user) return;
-
-        const { error } = await supabase
-            .from('users')
-            .update({username: newUsername})
-            .eq('id', user.id);
         
-        if (error) {
-            console.error('Error updating username:', error);
+        const name = newUsername.trim();
+        if(name.length < 3 || name.length > 20){
+            setUsernameMsg({type: 'error', text: 'Username must be 3-20 characters'});
             return;
         }
 
+        const { data: taken, error: checkError } = await supabase
+            .from('users')
+            .select('id')
+            .like('username', name)
+            .neq('id', user.id)
+            .limit(1);
+        
+        if(checkError) {
+            setUsernameMsg({type: 'error', text: 'Could not check the username, please try again!'})
+            return;
+        }
+
+        if(taken.length > 0){
+            setUsernameMsg({type: 'error', text: 'Username already taken, please try a different one!'})
+            return;
+        }
+
+        const { error } = await supabase
+            .from('users')
+            .update({username: name})
+            .eq('id', user.id);
+        
+        if(error){
+            console.error('Error updating username: ', error);
+            setUsernameMsg({ type: 'error', text: 'Failed to update username, please try again!'});
+            return;
+        }
+
+        setUsernameMsg({type: 'success', text: 'Username succesfully updated!'});
+        setNewUsername('');
         onUpdate();
-        onClose();
     }
 
     return (
@@ -75,6 +105,12 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
                             value={newUsername}
                             onChange={(e) => setNewUsername(e.target.value)}
                         />
+                        {usernameMsg && (
+                            <p role={usernameMsg.type === 'error' ? 'alert' : 'status'}
+                            className={usernameMsg.type === 'success' ? 'successMsg' : undefined}>
+                                {usernameMsg.text}
+                            </p>
+                        )}
                     </div>
                     <br></br>
                     <div id = "submitButton">
