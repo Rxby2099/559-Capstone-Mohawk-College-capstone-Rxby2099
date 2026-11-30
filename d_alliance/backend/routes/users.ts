@@ -31,6 +31,22 @@ userRouter.delete('/:id', async (req, resp) =>{
     if(target.user.app_metadata?.role === 'admin'){
         return resp.status(403).json({message: "Admin accounts can't be deleted"});
     }
-})
+
+    const { error: teamsError } = await supabaseAdmin.from('teams').delete().eq('user_id', id);
+    const { error: profileError } = await supabaseAdmin.from('users').delete().eq('id', id);
+
+    if(teamsError || profileError){
+        console.error('Error deleting user data: ', teamsError ?? profileError);
+        return resp.status(500).json({message: 'Could not delete the user data'});
+    }
+
+    const { error: authError } = await supabaseAdmin.auth.admin.deleteUser(id);
+    if(authError){
+        console.error('Error deleting auth user: ', authError);
+        return resp.status(500).json({message: 'Could not delete the login account'});
+    }
+
+    resp.json({message: 'User deleted'});
+});
 
 export default userRouter;

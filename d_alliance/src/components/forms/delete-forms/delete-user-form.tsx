@@ -1,8 +1,9 @@
 import "./delete-forms.css"
 import "../edit-profile-form/edit-profile-form.css"
 
-import supabase from "@/lib/supabase-frontend";
 import {useState} from "react";
+import { API_URL } from "@/lib/api";
+import { useAuth } from "@/context/AuthContext";
 
 type DeleteTeamProps = {
     user: { id: string; username: string };
@@ -13,21 +14,23 @@ type DeleteTeamProps = {
 export default function DeleteUser({ user, onClose, onChanged }: DeleteTeamProps){
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
+    const { session } = useAuth();
 
     async function handleDelete(){
         setSaving(true);
         setError('');
 
-        const { error: deleteError} = await supabase
-            .from('users')
-            .delete()
-            .eq("id", user.id)
+        const res = await fetch(`${API_URL}/api/users/${user.id}`, {
+            method: 'DELETE',
+            headers: {Authorization: `Bearer ${session?.access_token}`}
+        })
             
         setSaving(false);
 
-        if(deleteError){
-            console.error('Error deleting user: ', deleteError);
-            setError('Could not delete that user, please try again!')
+        if(!res.ok){
+            const body = await res.json().catch(() => null);
+            setError(body?.message ?? 'Could not delete that user, please try again!');
+            return;
         }
 
         await onChanged();
