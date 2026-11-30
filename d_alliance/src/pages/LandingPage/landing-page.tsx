@@ -93,6 +93,7 @@ export default function LandingPage() {
 
                     <div id = "recentUnits">
                         <h2 className = "titles">Recent Units</h2>
+                        <div className="recents">
                         {loading && <p>Loading...</p>}
                         {error && <p role='alert'>{error}</p>}
                         {cards.map(card => (
@@ -103,6 +104,7 @@ export default function LandingPage() {
                                 </Link>
                             </div>
                         ))}
+                        </div>
                     </div>
                     
                 </div>

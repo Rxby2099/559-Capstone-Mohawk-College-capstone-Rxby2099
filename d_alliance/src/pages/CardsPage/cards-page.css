@@ -88,7 +88,7 @@
     --gap: 2rem;
     --col-width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
     --rule: linear-gradient(to bottom, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
-
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     padding: 1%;
     column-count: var(--columns);
     column-gap: var(--gap);

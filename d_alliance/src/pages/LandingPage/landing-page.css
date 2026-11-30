@@ -7,13 +7,14 @@
 }
 
 #newsAndDescripion{
-    flex:1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 #verticalSeparator{
     width: 2px;
     background: linear-gradient(to bottom, transparent, #CA3500 20%, #CA3500 80%, transparent);
-    height: 300px;
     margin-top: 7%;
 }
 
@@ -26,6 +27,8 @@
 
 #recentUnits{
     flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .titles{
@@ -81,6 +84,11 @@
 
 }
 
+#dashboardMessage,
+#recentIcons{
+    flex: 1;
+}
+
 #informationSection{
     min-height: 80vh;
     margin: 50px;
@@ -122,6 +130,45 @@
     list-style-position: inside;
 }
 
+.recents {
+    --columns: 2;
+    --gap: 1.5rem;
+    --col-width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+    --rule: linear-gradient(to bottom, transparent, #CA3500 20%, #CA3500 80%, transparent);
+    margin: 3%;
+    padding: 3%;
+    border-radius: 8px;
+    background-color: #d5ffff;
+    border: 4px solid #CA3500;
+    color: #CA3500;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    column-count: var(--columns);
+    column-gap: var(--gap);
+    background-image: var(--rule);
+    background-repeat: no-repeat;
+    background-size: 1px 100%;
+    background-origin: content-box;
+    background-position: calc(var(--col-width) + var(--gap) / 2) 0;
+}
+
+.cardItem{
+    break-inside: avoid;
+}
+
+.cardItem a{
+    color: inherit;
+    text-decoration: none;
+}
+
+.cardItem a:hover{
+    text-decoration: underline;
+}
+
+.cardTitle{
+    font-size: 14px;
+}
+
+
 @media (max-width: 900px) {
     #landingPageWrapper{
         flex-direction: column;
@@ -149,6 +196,13 @@
 
     #infoGrid div{
         min-height: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    #recentIcons{
+        --columns: 1;
+        background-image: none;
     }
 }
 
