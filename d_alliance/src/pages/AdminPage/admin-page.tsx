@@ -1,8 +1,11 @@
+import './admin-page.css'
 import Header from "@/components/header-&-footer/header"
 import Footer from "@/components/header-&-footer/footer"
 import { useEffect, useState } from "react"
 import { API_URL } from "@/lib/api"
 import { useAuth } from "@/context/AuthContext"
+import { Trash2 } from 'lucide-react'
+import DeleteUser from '@/components/forms/delete-forms/delete-user-form'
 
 type User = {
     id: string;
@@ -27,49 +30,37 @@ export default function AdminPage(){
     const [totalPages, setTotalPages] = useState(1);
     const [loading, setLoadnig] = useState(true);
     const [error, setError] = useState <string | null>(null);
+    const [deletingUserId, setDeletingUserId] = useState<string | null>(null)
+    const deletingUser = users.find(u => u.id === deletingUserId);
 
-    useEffect(() =>{
-        let cancelled = false;
-
-        async function loadUsers() {
-            setLoadnig(true);
-            setError(null);
-
-            try{
-                const params = new URLSearchParams({
-                    page: String(page)
-                })
-
-                const res = await fetch(`${API_URL}/api/users?${params}`,{
-                    headers: {Authorization: `Bearer ${session?.access_token}`} }
-                );
-                if(!res.ok){
-                    throw new Error(`Request failed (${res.status})`)
-                }
-
-                const json: UserResp = await res.json();
-                if(cancelled) return;
-
-                setUsers(json.users);
-                setTotalPages(json.totalPages);
+    async function loadUsers() {
+        setLoadnig(true);
+        setError(null);
+    
+        try{
+            const params = new URLSearchParams({ page: String(page) })
+    
+            const res = await fetch(`${API_URL}/api/users?${params}`, {
+                headers: {Authorization: `Bearer ${session?.access_token}`}
+            });
+            if(!res.ok){
+                throw new Error(`Request failed (${res.status})`)
             }
-            catch(err){
-                if(!cancelled){
-                    setError(err instanceof Error ? err.message : 'Something went wrong')
-                }
-            }
-            finally{
-                if(!cancelled){
-                    setLoadnig(false);
-                }
-            }
+    
+            const json: UserResp = await res.json();
+            setUsers(json.users);
+            setTotalPages(json.totalPages);
         }
-
+        catch(err){
+            setError(err instanceof Error ? err.message : 'Something went wrong')
+        }
+        finally{
+            setLoadnig(false);
+        }
+    }
+    
+    useEffect(() => {
         loadUsers();
-
-        return function cleanup(){
-            cancelled = true
-        }
     }, [page, session?.access_token])
 
     function handleBackButton(){
@@ -83,39 +74,47 @@ export default function AdminPage(){
     return ( 
         <>
         <Header />
-        <h1>Manage Users</h1>
-        {loading && <p>Loading...</p>}
-        {error && <p>{error}</p>}
-        
-        <div className="usersList">
-            {!loading && !error && users.length === 0 && <p> No users found.</p>}
-            <table className="usersTable">
-                <thead>
-                <tr>
-                    <th>Username</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Date Created</th>
-                </tr>
-                </thead>
-                <tbody>
-                {users.map(user => (
-                    <div key = {user.id} className="userItem">
-                        <span className="username">{user.username}</span>
-                        <span className="email">{user.email}</span>
-                        <span className="role">{user.role}</span>
-                        <span className="createdAt">{new Date(user.created_at).toLocaleDateString()}</span>
-                    </div>
-                ))}
-                </tbody>
-            </table>
+        <div className="adminPageContainer">
+            <h1 className="title">Manage Users</h1>
+            {loading && <p>Loading...</p>}
+            {error && <p>{error}</p>}
             
-        </div>
-        
-        <div className = "listButtons">
-            <button onClick={handleBackButton} disabled = {page <= 1 || loading} className='backButton'>BACK</button>
-            <span>&nbsp;Page {page} / {totalPages}&nbsp;</span>
-            <button onClick={handleNextButton} disabled = {page >= totalPages || loading}className='nextButton'>NEXT</button>
+            <div className="usersList">
+                {!loading && !error && users.length === 0 && <p> No users found.</p>}
+                <table className="usersTable">
+                    <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Date Created</th>
+                        <th>Delete</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {users.map(user => (
+                        <tr key = {user.id} className="userItem">
+                            <td>{user.username}</td>
+                            <td>{user.email}</td>
+                            <td>{user.role}</td>
+                            <td>{new Date(user.created_at).toLocaleDateString()}</td>
+                            <td><button type='button' aria-label = 'Delete user' onClick={() => setDeletingUserId(user.id)}><Trash2 size={16} /></button></td>
+                        </tr>
+                    ))}
+                    </tbody>
+                </table>
+                
+            </div>
+            
+            <div className = "listButtons">
+                <button onClick={handleBackButton} disabled = {page <= 1 || loading} className='backButton'>BACK</button>
+                <span>&nbsp;Page {page} / {totalPages}&nbsp;</span>
+                <button onClick={handleNextButton} disabled = {page >= totalPages || loading}className='nextButton'>NEXT</button>
+            </div>
+            
+            {deletingUser && (
+                <DeleteUser user = {deletingUser} onClose={() => setDeletingUserId(null)} onChanged={loadUsers} />
+            )}
         </div>
         <Footer />
         </>

@@ -1,0 +1,103 @@
+.adminPageContainer {
+    padding: 2%;
+}
+
+.adminPageContainer .title {
+    text-align: center;
+    font-family: 'Saiyan Sans', sans-serif;
+    font-size: clamp(32px, 6vw, 50px);
+    letter-spacing: 1.5px;
+    -webkit-text-stroke: 1px white;
+    background: linear-gradient(to bottom, #FF8A3D 0%, #CA3500 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.adminPageContainer > p {
+    text-align: center;
+}
+
+.usersList {
+    padding: 10px;
+    overflow-x: auto;
+    border: 4px solid #CA3500;
+    border-radius: 10px;
+    background-color: #d5ffff;
+    color: #CA3500;
+}
+
+.usersTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.usersTable th {
+    padding: 10px 12px;
+    color: #ffffff;
+    background-color: #CA3500;
+    white-space: nowrap;
+}
+
+.usersTable td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #CA350033;
+    overflow-wrap: anywhere;
+}
+
+.usersTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.usersTable tbody tr:hover {
+    background-color: #CA35001A;
+}
+
+.adminPageContainer .listButtons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px;
+}
+
+.adminPageContainer .backButton,
+.adminPageContainer .nextButton {
+    width: 90px;
+    padding: 9px;
+    font-size: 20px;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #CA3500;
+    border: 1px solid #ffffff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.adminPageContainer .backButton:hover,
+.adminPageContainer .nextButton:hover {
+    color: #CA3500;
+    background-color: #ffffff;
+    border-color: #CA3500;
+}
+
+.adminPageContainer .backButton:disabled,
+.adminPageContainer .nextButton:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+@media (max-width: 560px) {
+    .usersList {
+        padding: 6px;
+        border-width: 3px;
+    }
+
+    .usersTable th,
+    .usersTable td {
+        padding: 8px 6px;
+        font-size: 14px;
+    }
+}

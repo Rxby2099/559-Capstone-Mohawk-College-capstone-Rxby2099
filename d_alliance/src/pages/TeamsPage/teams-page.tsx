@@ -6,7 +6,7 @@ import Footer from '@/components/header-&-footer/footer'
 
 import CreateTeam from '@/components/forms/team-creation-form/team-creation-form'
 import EditTeam from '@/components/forms/edit-team-form/edit-team-form'
-import DeleteTeam from '@/components/forms/delete-team-form/delete-team-form'
+import DeleteTeam from '@/components/forms/delete-forms/delete-team-form'
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/context/AuthContext'
 import { fetchTeamsAndCharacters, type Team } from '@/lib/teams'
