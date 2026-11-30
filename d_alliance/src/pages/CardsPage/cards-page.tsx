@@ -8,7 +8,7 @@ import Header from '@/components/header-&-footer/header'
 import Footer from '@/components/header-&-footer/footer'
 
 // Card object containing the cards id, name, and title
-type Card = { 
+export type Card = { 
     id: number; 
     name: string; 
     title: string;
@@ -82,27 +82,27 @@ export default function CardsPage() {
                     classes: classes.join(','),
                     types: types.join(','),
                     category,
-                })
+                });
 
                 const res = await fetch(`${API_URL}/api/cards?${params}`);
                 if(!res.ok){
-                    throw new Error(`Request failed (${res.status})`)
+                    throw new Error(`Request failed (${res.status})`);
                 }
 
                 const json: CardResp = await res.json();
-                if(cancelled) return
+                if(cancelled) return;
 
-                setCards(json.data)
-                setTotalPages(json.totalPages)
+                setCards(json.data);
+                setTotalPages(json.totalPages);
             }
             catch(err){
                 if(!cancelled){
-                    setError(err instanceof Error ? err.message : 'Something went wrong')
+                    setError(err instanceof Error ? err.message : 'Something went wrong');
                 }
             }
             finally{
                 if(!cancelled){
-                    setLoading(false)
+                    setLoading(false);
                 }
             }
         }
@@ -111,28 +111,28 @@ export default function CardsPage() {
     
 
         return function cleanup(){
-            cancelled = true
+            cancelled = true;
         }
-    }, [page, search, sort, classes, types, category])
+    }, [page, search, sort, classes, types, category]);
 
     /**
      * Sets the page one page back
      */
     function handleBackButton(){
-        setPage(page - 1)
+        setPage(page - 1);
     }
 
     /**
      * Sets the page one page forward
      */
     function handleNextButton(){
-        setPage(page + 1)
+        setPage(page + 1);
     }
 
     function handleSearch(e: SubmitEvent<HTMLFormElement>){
-        e.preventDefault()
-        setSearch(searchInput.trim())
-        setPage(1)
+        e.preventDefault();
+        setSearch(searchInput.trim());
+        setPage(1);
     }
 
     function toggle(list: string[], value: string){
@@ -141,12 +141,12 @@ export default function CardsPage() {
 
     function handleFilterToggle(group: 'class' | 'type', id: string){
         if(group === 'class'){
-            setClasses(prev => toggle(prev, id))
+            setClasses(prev => toggle(prev, id));
         }    
         else {
-            setTypes(prev => toggle(prev, id))
+            setTypes(prev => toggle(prev, id));
         }
-        setPage(1)
+        setPage(1);
     }
 
     return(

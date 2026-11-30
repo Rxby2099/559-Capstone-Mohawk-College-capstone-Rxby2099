@@ -1,11 +1,15 @@
 import './landing-page.css'
+import { use, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { API_URL } from '@/lib/api';
 
+import { type Card } from '../CardsPage/cards-page';
 import Header from '@/components/header-&-footer/header'
 import Footer from '@/components/header-&-footer/footer'
 
-import CharacterBox from '@/components/character-box/character-box'
-
-import GokuImg from '@/assets/HiImGoku.jpg'
+type CardResp = {
+    data: Card[];
+}
 
 /**
  * The dasaboard of Dokkan alliance where the user will be greeted with:
@@ -16,6 +20,43 @@ import GokuImg from '@/assets/HiImGoku.jpg'
  * @returns The landing page/dashboard of Dokkan Alliance
  */
 export default function LandingPage() {
+    const [cards, setCards] = useState<Card[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState <string | null>(null);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        async function loadCards(){
+            setLoading(true);
+            setError(null);
+
+            try{
+                const res = await fetch(`${API_URL}/api/cards/recent`);
+                if(!res.ok){
+                    throw new Error(`Request failed (${res.status})`)
+                }
+
+                const json: CardResp = await res.json();
+                if(cancelled) return;
+
+                setCards(json.data)
+            }
+            catch(err){
+                if(!cancelled){
+                    setError(err instanceof Error ? err.message : 'Something went wrong');
+                }
+            }
+            finally{
+                if(!cancelled){
+                    setLoading(false);
+                }
+            }
+        }
+
+        loadCards();
+        return () => { cancelled = true };
+    }, []);
 
     return(
         <>
@@ -56,12 +97,6 @@ export default function LandingPage() {
                     <div id = "recentUnits">
                         <h2 className = "titles">Recent Units</h2>
 
-                        <div id = "recentIcons">
-                           
-                            {Array.from({ 
-                                length: 18 }).map((_, i) => (<CharacterBox key={i} image= {GokuImg}  />
-                            ))}
-                        </div>
                     </div>
                     
                 </div>

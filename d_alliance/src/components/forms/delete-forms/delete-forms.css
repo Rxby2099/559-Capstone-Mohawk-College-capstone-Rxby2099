@@ -15,7 +15,7 @@
     text-align: center;
 }
 
-.deleteTeamForm, .deleteUserForm button {
+.deleteTeamForm button, .deleteUserForm button {
     padding: 8px;
     font-size: 16px;
     color: #ffffff;

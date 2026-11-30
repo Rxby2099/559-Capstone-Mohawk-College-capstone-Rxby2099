@@ -4,10 +4,9 @@ import { getCustomChars, type CustomCharacter } from '../lib/custom-characters.t
 
 const cardRouter = Router();
 
-// Cards shown on each page
 const PAGE_SIZE = 100;
-
 const MAX_IDS = 50;
+const RECENT_COUNT = 20;
 
 /**
  * Conditions in place to make sure only playable cards are displayed, due to 
@@ -244,6 +243,26 @@ cardRouter.get('/by-ids', async (req, resp) => {
 
         resp.json(results);
         
+});
+
+
+cardRouter.get('/recent', async (_req, resp) => {
+    const customChars = await getCustomChars();
+    const customJson = JSON.stringify(customChars.map(toCustomRow));
+
+    const data = dokkanDb.prepare(`
+        ${CUSTOM_CTE}
+        SELECT id, name, title FROM (
+            SELECT cards.id AS id, cards.name AS name, ls.name AS title, cards.open_at AS open_at
+            ${FROM_CARDS}
+            WHERE ${PLAYABLE_FILTER}
+                AND cards.id NOT IN (SELECT id FROM custom)
+            UNION ALL
+            SELECT id, name, title, open_at FROM custom)
+        ORDER BY ${SORTS.newest}
+        LIMIT ?`).all(customJson, RECENT_COUNT);
+
+    resp.json(data);
 });
 
 export default cardRouter;
