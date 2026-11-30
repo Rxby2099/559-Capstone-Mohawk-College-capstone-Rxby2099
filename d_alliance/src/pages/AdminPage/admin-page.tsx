@@ -89,14 +89,27 @@ export default function AdminPage(){
         
         <div className="usersList">
             {!loading && !error && users.length === 0 && <p> No users found.</p>}
-            {users.map(user => (
-                <div key = {user.id} className="userItem">
-                    <span className="username">{user.username}</span>
-                    <span className="email">{user.email}</span>
-                    <span className="role">{user.role}</span>
-                    <span className="createdAt">{new Date(user.created_at).toLocaleDateString()}</span>
-                </div>
-            ))}
+            <table className="usersTable">
+                <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Date Created</th>
+                </tr>
+                </thead>
+                <tbody>
+                {users.map(user => (
+                    <div key = {user.id} className="userItem">
+                        <span className="username">{user.username}</span>
+                        <span className="email">{user.email}</span>
+                        <span className="role">{user.role}</span>
+                        <span className="createdAt">{new Date(user.created_at).toLocaleDateString()}</span>
+                    </div>
+                ))}
+                </tbody>
+            </table>
+            
         </div>
         
         <div className = "listButtons">
