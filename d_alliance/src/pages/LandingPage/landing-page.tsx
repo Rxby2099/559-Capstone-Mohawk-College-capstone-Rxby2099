@@ -1,15 +1,11 @@
 import './landing-page.css'
-import { use, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { API_URL } from '@/lib/api';
 
 import { type Card } from '../CardsPage/cards-page';
 import Header from '@/components/header-&-footer/header'
 import Footer from '@/components/header-&-footer/footer'
-
-type CardResp = {
-    data: Card[];
-}
 
 /**
  * The dasaboard of Dokkan alliance where the user will be greeted with:
@@ -37,10 +33,10 @@ export default function LandingPage() {
                     throw new Error(`Request failed (${res.status})`)
                 }
 
-                const json: CardResp = await res.json();
+                const json: Card[] = await res.json();
                 if(cancelled) return;
 
-                setCards(json.data)
+                setCards(json);
             }
             catch(err){
                 if(!cancelled){
@@ -62,7 +58,8 @@ export default function LandingPage() {
         <>
             <Header />
                 <div id = "landingPageWrapper">
-
+                {error && <p>{error}</p>}
+                {loading && <p>Loading...</p>}
                     <div id = "newsAndDescripion">
                         <h2 className = "titles">Welcome to Dokkan Alliance!</h2>
 
@@ -96,7 +93,16 @@ export default function LandingPage() {
 
                     <div id = "recentUnits">
                         <h2 className = "titles">Recent Units</h2>
-
+                        {loading && <p>Loading...</p>}
+                        {error && <p role='alert'>{error}</p>}
+                        {cards.map(card => (
+                            <div key = {card.id} className = "cardItem">
+                                <Link to={`/characters/${card.id}`}>
+                                    <span className="cardTitle">{card.title}&nbsp;|&nbsp;</span>
+                                    <span className="cardName">{card.name}</span>
+                                </Link>
+                            </div>
+                        ))}
                     </div>
                     
                 </div>
