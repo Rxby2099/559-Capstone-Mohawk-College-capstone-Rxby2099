@@ -11,20 +11,20 @@ import Footer from '@/components/header-&-footer/footer'
 type Card = { 
     id: number; 
     name: string; 
-    title: string 
+    title: string;
 }
 type Category = { 
     id: number; 
-    name: string
+    name: string;
 };
 // The card response which will contain the cards, the page (100 cards each) the pageSize, the total cards 
 // in the db from the select statemetn, and the total amount of pages.
 type CardResp = {
-    data: Card[]
-    page: number
-    pageSize: number
-    total: number
-    totalPages: number
+    data: Card[];
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
 }
 
 const FILTER_OPTIONS = [
