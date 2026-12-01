@@ -1,0 +1,111 @@
+.charCard {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 12px;
+    background-color: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform 0.15s;
+}
+
+.charCard:hover {
+    transform: translateY(-4px);
+}
+
+.charCardArt {
+    height: 180px;
+    background-color: #e9f6ff;
+}
+
+.artTone {
+    background-image: radial-gradient(#9a9a9a 1px, transparent 1.3px);
+    background-size: 6px 6px;
+}
+
+.artFocus {
+    background-image: repeating-conic-gradient(from 0deg at 50% 50%, #b5b5b5 0deg 0.6deg, transparent 0.6deg 4deg);
+}
+
+.artSpeed {
+    background-image: repeating-linear-gradient(-20deg, #bdbdbd 0 1px, transparent 1px 10px);
+}
+
+.charCardTitle {
+    padding: 12px 2px 2px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #cfcfcf;
+}
+
+.charCardName {
+    padding: 0 2px 14px;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 23px;
+    line-height: 1.1;
+}
+
+.charCardTags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.charCardTags span {
+    padding: 2px 9px;
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.rarityTag { background-color: #ffffff; color: #111111; }
+.rarityLR  { background-color: #ffa31e; }
+.rarityUR  { background-color: #3fb6ff; }
+
+.typeTag   { background-color: #ffffff; color: #111111; border-left: 6px solid #111111; }
+.typeAGL   { border-left-color: #3a8ee6; }
+.typeTEQ   { border-left-color: #2fae55; }
+.typeINT   { border-left-color: #9a4fe0; }
+.typeSTR   { border-left-color: #e0393e; }
+.typePHY   { border-left-color: #f0a020; }
+
+.classTag  { margin-left: auto; color: #cfcfcf; }
+
+.charCardMini {
+    height: 220px;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.charCardMini .charCardArt {
+    height: 100px;
+}
+
+.charCardMini .charCardTitle {
+    padding-top: 8px;
+    font-size: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.charCardMini .charCardName {
+    padding-bottom: 8px;
+    font-size: 17px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.charCardMini .charCardTags span {
+    padding: 1px 6px;
+    font-size: 12px;
+}

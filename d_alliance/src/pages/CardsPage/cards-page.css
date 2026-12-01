@@ -84,21 +84,9 @@
 }
 
 .cardList {
-    --columns: 3;
-    --gap: 2rem;
-    --col-width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
-    --rule: linear-gradient(to bottom, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-    padding: 1%;
-    column-count: var(--columns);
-    column-gap: var(--gap);
-    background-image: var(--rule), var(--rule);
-    background-repeat: no-repeat;
-    background-size: 1px 100%;
-    background-origin: content-box;
-    background-position:
-        calc(var(--col-width) + var(--gap) / 2) 0,
-        calc(var(--col-width) * 2 + var(--gap) * 1.5) 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 26px;
 }
 
 .cardItem {

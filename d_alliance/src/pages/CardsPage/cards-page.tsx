@@ -3,6 +3,7 @@ import { useEffect, useState, type SubmitEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { API_URL } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext'
+import CharacterCard from '@/components/character-card/character-card';
 
 import Header from '@/components/header-&-footer/header'
 import Footer from '@/components/header-&-footer/footer'
@@ -226,12 +227,7 @@ export default function CardsPage() {
                 <div className = "cardList">
                     {!loading && !error && cards.length === 0 && <p> No characters found.</p>}
                     {cards.map(card => (
-                        <div key = {card.id} className = "cardItem">
-                            <Link to={`/characters/${card.id}`}>
-                                <span className="cardTitle">{card.title}&nbsp;|&nbsp;</span>
-                                <span className="cardName">{card.name}</span>
-                            </Link>
-                        </div>
+                        <CharacterCard key={card.id} id={card.id} name={card.name} title={card.title} />
                     ))}
                 </div>
                 <div className = "listButtons">
