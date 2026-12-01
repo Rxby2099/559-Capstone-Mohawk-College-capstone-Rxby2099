@@ -1,9 +1,10 @@
 import './cards-page.css'
-import { useEffect, useState, type SubmitEvent } from 'react'
+import { Fragment, useEffect, useState, type SubmitEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { API_URL } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext'
 import CharacterCard from '@/components/character-card/character-card';
+import PaintTitle from '@/components/paint-title/paint-title';
 
 import Header from '@/components/header-&-footer/header'
 import Footer from '@/components/header-&-footer/footer'
@@ -155,89 +156,92 @@ export default function CardsPage() {
     return(
         <>
             <Header/>
-            <div className = "cardPageContainer">
-                {error && <p>{error}</p>}
-                <h1 className='title'>Cards</h1>
-                {isAdmin && (
-                    <Link to='/admin/characters/new' className='addCharacterButton'>Add Character</Link>
-                )}
-                <div className= "searchSection">
-                    <form onSubmit={handleSearch}>
-                        <label htmlFor='searchBar'>Search</label>
-                        <input 
-                            type="text" 
-                            id="searchBar" 
-                            name="searchBar" 
-                            placeholder="Search character..."
-                            value = {searchInput} onChange={e => setSearchInput(e.target.value)}>
-                        </input>
-                        <button className='searchButton' type='submit'>Search</button>
-                        <div className='searchOptions'>
-                            <div className='sorting'>
-                                <label htmlFor = "sort">Sort</label>
-                                <select 
-                                    name="sort" 
-                                    id="sort" 
-                                    value = {sort} 
-                                    onChange={e => {setSort(e.target.value); setPage(1)}}>
+            <main className="cardsPage">
+                <PaintTitle text="Cards" />
+
+                <div className="cardsContent">
+                    <div className="cardsTopRow">
+                        <div className="slantBanner"><span>{total.toLocaleString()} Fighters</span></div>
+                        {isAdmin && (
+                            <Link to='/admin/characters/new' className='slantButton'><span>+ Add Character</span></Link>
+                        )}
+                    </div>
+
+                    {error && <p role="alert">{error}</p>}
+
+                    <form className="filterBar" onSubmit={handleSearch}>
+                        <div className="filterRow">
+                            <label htmlFor="searchBar" className="searchField">
+                                <span>Search</span>
+                                <input
+                                    type="text"
+                                    id="searchBar"
+                                    name="searchBar"
+                                    placeholder="Name or title..."
+                                    value={searchInput}
+                                    onChange={e => setSearchInput(e.target.value)}
+                                />
+                            </label>
+                            <button className="slantButton blue" type="submit"><span>Search</span></button>
+                        </div>
+
+                        <fieldset className="filterTabs">
+                            <legend className="visuallyHidden">Filter by type and class</legend>
+                            {FILTER_OPTIONS.map((opt, i) => (
+                                <Fragment key={opt.id}>
+                                    {opt.group === 'class' && FILTER_OPTIONS[i - 1]?.group === 'type' && (
+                                        <span className="filterDivider" aria-hidden="true"></span>
+                                    )}
+                                    <label className={`filterTab filter${opt.id.toUpperCase()}`}>
+                                        <input
+                                            type="checkbox"
+                                            id={opt.id}
+                                            name={opt.id}
+                                            checked={(opt.group === 'class' ? classes : types).includes(opt.id)}
+                                            onChange={() => handleFilterToggle(opt.group, opt.id)}
+                                        />
+                                        <span>{opt.label}</span>
+                                    </label>
+                                </Fragment>
+                            ))}
+                        </fieldset>
+
+                        <div className="filterRow">
+                            <label htmlFor="sort" className="selectField">
+                                <span>Sort</span>
+                                <select id="sort" name="sort" value={sort} onChange={e => {setSort(e.target.value); setPage(1)}}>
                                     <option value="newest">Newest to Oldest</option>
                                     <option value="oldest">Oldest to Newest</option>
                                     <option value="alpha">Alphabetical (A-Z)</option>
                                     <option value="alphaBack">Alphabetical (Z-A)</option>
                                 </select>
-                            </div>
-                            <div className='filtering'>
-                                <label htmlFor='filters'>Filter</label>
-                                <div className='filters'>
-                                    {FILTER_OPTIONS.map((opt, i) => (
-                                        <span key = {opt.id} style ={{display: 'contents'}}>
-                                            {i > 0 && <p>|</p>}
-                                            <label htmlFor={opt.id}>{opt.label}</label>
-                                            <input 
-                                                type="checkbox" 
-                                                id={opt.id} 
-                                                name={opt.id} 
-                                                checked= {(opt.group === 'class' ? classes : types).includes(opt.id)}
-                                                onChange={() => handleFilterToggle(opt.group, opt.id)}>
-                                            </input>
-                                        </span>
+                            </label>
+                            <label htmlFor="categories" className="selectField">
+                                <span>Category</span>
+                                <select id="categories" name="categories" value={category} onChange={e => {setCategory(e.target.value); setPage(1)}}>
+                                    <option value="">All Categories</option>
+                                    {categories.map(c => (
+                                        <option key={c.id} value={c.id}>{c.name}</option>
                                     ))}
-
-                                    <p>|</p>
-                                    
-                                    <label htmlFor = "categories">Category</label>
-                                    <select 
-                                        name="categories" 
-                                        id="categories" 
-                                        value = {category}
-                                        onChange={e => {setCategory(e.target.value); setPage(1)}}>
-                                        <option value="">All Categories</option>
-                                        {categories.map(c => (
-                                            <option key={c.id} value = {c.id}>{c.name}</option>
-                                        ))}
-                                    </select>
-
-                                </div>
-                                
-                            </div>
-                            
+                                </select>
+                            </label>
                         </div>
                     </form>
 
-                </div>
+                    <div className="cardList">
+                        {!loading && !error && cards.length === 0 && <p className="cardsEmpty">No characters found.</p>}
+                        {cards.map(card => (
+                            <CharacterCard key={card.id} id={card.id} name={card.name} title={card.title} />
+                        ))}
+                    </div>
 
-                <div className = "cardList">
-                    {!loading && !error && cards.length === 0 && <p> No characters found.</p>}
-                    {cards.map(card => (
-                        <CharacterCard key={card.id} id={card.id} name={card.name} title={card.title} />
-                    ))}
+                    <nav className="cardsPager" aria-label="Pages">
+                        <button className="halftoneButton" onClick={handleBackButton} disabled={page <= 1 || loading}><span>‹ Back</span></button>
+                        <span className="pagerCount">Page {page} / {totalPages}</span>
+                        <button className="halftoneButton" onClick={handleNextButton} disabled={page >= totalPages || loading}><span>Next ›</span></button>
+                    </nav>
                 </div>
-                <div className = "listButtons">
-                    <button onClick={handleBackButton} disabled = {page <= 1 || loading} className='backButton'>BACK</button>
-                    <span>&nbsp;Page {page} / {totalPages}&nbsp;</span>
-                    <button onClick={handleNextButton} disabled = {page >= totalPages || loading}className='nextButton'>NEXT</button>
-                </div>
-            </div>
+            </main>
             <Footer/>
         </>
     )
