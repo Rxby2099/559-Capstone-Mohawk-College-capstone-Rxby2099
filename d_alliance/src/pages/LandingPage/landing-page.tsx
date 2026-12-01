@@ -92,7 +92,6 @@ export default function LandingPage() {
                     <div className="recentUnitsContent">
                         <div className="recentUnitsHeader">
                             <div className="slantBanner"><span>Recent Units</span></div>
-                            <Link to="/cards" className="seeAllLink">See all cards ›</Link>
                         </div>
 
                         {loading && <p className="pageStatus">Loading...</p>}

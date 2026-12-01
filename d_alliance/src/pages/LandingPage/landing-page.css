@@ -108,15 +108,6 @@
     margin-bottom: 18px;
 }
 
-.seeAllLink {
-    color: #111111;
-    font-family: 'Kanit', sans-serif;
-    font-style: italic;
-    font-weight: 800;
-    font-size: 17px;
-    text-transform: uppercase;
-}
-
 .recents {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
