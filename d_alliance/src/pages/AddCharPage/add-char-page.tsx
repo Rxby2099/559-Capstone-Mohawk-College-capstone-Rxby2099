@@ -198,7 +198,7 @@ export default function AddCharacterPage(){
                             <label htmlFor = 'passiveName'>Name</label>
                             <input id='passiveName' name='passiveName' type='text'
                                 value={form.passiveName} onChange={handleChange}/>
-                            <label htmlFor = 'passiveDescription'>Name</label>
+                            <label htmlFor = 'passiveDescription'>Description</label>
                             <textarea id = 'passiveDescription' name = 'passiveDescription' rows={3}
                                 value={form.passiveDescription} onChange={handleChange}/>
                         </fieldset>

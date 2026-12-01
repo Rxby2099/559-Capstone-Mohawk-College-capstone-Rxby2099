@@ -81,11 +81,6 @@ export default function LoginForm() {
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
                     </div>
-                    
-
-                    <div id = "forgotPasswordLink">
-                        <a href="#">Forgot password?</a>
-                    </div>
                 </div>
 
                 <div id = "loginButton">

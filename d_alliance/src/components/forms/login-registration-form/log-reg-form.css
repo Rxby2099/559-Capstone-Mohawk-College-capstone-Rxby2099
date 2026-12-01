@@ -106,10 +106,6 @@ label {
     margin-bottom: 20px;
 }
 
-#forgotPasswordLink{
-    text-align: right;
-}
-
 #loginForm a{
     color: #CA3500;
     font-size: 11px;

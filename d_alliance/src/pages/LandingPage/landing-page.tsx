@@ -141,7 +141,7 @@ export default function LandingPage() {
                         <div id = "userCol">
                             <h3 className="subtitles">Edit Your Profile</h3>
 
-                            <p>Visit your own profile page where you;ll be able to view your personal account data like your email and username, as well as changing your profile picture to match your own vibe</p>
+                            <p>Visit your own profile page where you'll be able to view your personal account data like your email and username, as well as changing your profile picture to match your own vibe</p>
                             
                             <br></br>
 
