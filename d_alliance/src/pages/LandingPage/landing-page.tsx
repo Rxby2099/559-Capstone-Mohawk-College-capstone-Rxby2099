@@ -6,6 +6,14 @@ import { type Card } from '../CardsPage/cards-page';
 import Header from '@/components/header-&-footer/header'
 import Footer from '@/components/header-&-footer/footer'
 import CharacterCard from '@/components/character-card/character-card';
+import { Link } from 'react-router-dom';
+import PaintTitle from '@/components/paint-title/paint-title';
+
+const QUICK_LINKS = [
+    { to: '/cards',   title: 'View Cards',        text: 'Browse a catalogue of all the different cards in the game.' },
+    { to: '/teams',   title: 'Build Teams',       text: 'Assemble a team of your strongest cards.' },
+    { to: '/profile', title: 'Edit Your Profile', text: 'View your account data and your saved teams.' },
+];
 
 /**
  * The dasaboard of Dokkan alliance where the user will be greeted with:
@@ -57,109 +65,55 @@ export default function LandingPage() {
     return(
         <>
             <Header />
-                <div id = "landingPageWrapper">
-                {error && <p>{error}</p>}
-                {loading && <p>Loading...</p>}
-                    <div id = "newsAndDescripion">
-                        <h2 className = "titles">Welcome to Dokkan Alliance!</h2>
+            <main className="landingPage">
+                <section className="welcomeSection">
+                    <span className="welcomeLabel">Welcome to Dokkan Alliance!</span>
+                    <h1 className="welcomeTitle">Build the <span>ultimate</span> team.</h1>
+                    <p>
+                        Discover the ultimate Dragon Ball Z Dokkan Battle experience. Build your perfect team,
+                        explore powerful characters, and discover new strategic combinations to dominate the battlefield.
+                    </p>
+                </section>
 
-                        <div id = "dashboardMessage">
-                            <p>
-                                Discover the ultimate Dragon Ball Z Dokkan Battle experience. 
-                                Build your perfect team, explore powerful characters, and discover 
-                                new strategic combinations to dominate the battlefield.
-                            </p>
+                <nav className="quickLinks" aria-label="Quick links">
+                    {QUICK_LINKS.map(link => (
+                        <Link key={link.to} to={link.to} className="halftoneButton quickLink">
+                            <span>
+                                <strong>{link.title}</strong>
+                                <small>{link.text}</small>
+                            </span>
+                            <span aria-hidden="true">›</span>
+                        </Link>
+                    ))}
+                </nav>
 
-                            <br></br>
-
-                            <p>
-                                Dokkan Alliance provides you all the tools you'll need to create 
-                                the ideal team for yourself. Allowing you to browse all the characters 
-                                in the game, as well as assemble teams of said characters.
-                            </p>
-
-                            <br></br>
-
-                            <p>
-                                Join our community of dedicated players and sign up to take your 
-                                game to the next level. Explore character stats, team synergies, and powerful strategies 
-                                that will help you conquer even the toughest events.
-                            </p>
+                <section className="recentUnitsSection">
+                    <PaintTitle text="New" as="h2" />
+                    <div className="recentUnitsContent">
+                        <div className="recentUnitsHeader">
+                            <div className="slantBanner"><span>Recent Units</span></div>
+                            <Link to="/cards" className="seeAllLink">See all cards ›</Link>
                         </div>
 
-                    </div>
+                        {loading && <p className="pageStatus">Loading...</p>}
+                        {error && <p role="alert" className="pageStatus">{error}</p>}
 
-                    <div id = "verticalSeparator"></div>
-
-                    <div id = "recentUnits">
-                        <h2 className = "titles">Recent Units</h2>
                         <div className="recents">
-                        {loading && <p>Loading...</p>}
-                        {error && <p role='alert'>{error}</p>}
-                        {cards.map(card => (
-                            <CharacterCard key={card.id} id={card.id} name={card.name} title={card.title} />
-                        ))}
+                            {cards.map(card => (
+                                <CharacterCard key={card.id} id={card.id} name={card.name} title={card.title} />
+                            ))}
                         </div>
                     </div>
-                    
-                </div>
+                </section>
 
-                <div id = "horizontalSeparator"></div>
-
-                <div id = "informationSection">
-                    <div id = "heading">
-                        <h2 className = "titles">What You'll Find Here</h2>
-                    </div>
-                    <div id = "infoGrid">
-                        <div id = "cardsCol">
-
-                            <h3 className="subtitles">View Cards</h3>
-                            <p>Browse a catalogue of all the different cards in the game, select them, and assess the card. Look into the many specific details on any card such as:</p>
-
-                            <br></br>
-
-                            <ul>
-                                <li>Leader skill</li>
-                                <li>Active skill</li>
-                                <li>Super attack effects</li>
-                                <li>Link Skills</li>
-                                <li>Categories</li>
-                                <li>Domains</li>
-                                <li>Revival skills</li>
-                                <li>Reversible exchanges</li>
-                            </ul>
-
-                        </div>
-                            
-                        
-
-                        <div id = "userCol">
-                            <h3 className="subtitles">Edit Your Profile</h3>
-
-                            <p>Visit your own profile page where you'll be able to view your personal account data like your email and username, as well as changing your profile picture to match your own vibe</p>
-                            
-                            <br></br>
-
-                            <p>Once your profile is setup to your liking, its time to make some teams and get them saved to your profile where you can go to view and edit them at any time.</p>
-
-                        </div>
-                        
-                        <div id = "teamsCol">
-
-                            <h3 className="subtitles">Build Teams</h3>
-                            <p>Once you've browsed enough at the cards you like, its time to assemble a team of your strongest cards.</p>
-                            
-                            <br></br>
-
-                            <p>Whether it's a team with all around utility to take into the strongest events like Red Zones, or a team with a specific strategy in mind for fights with certain gimmicks. </p>
-
-                            <br></br>
-
-                            <p>After saving some teams, its time to open DBZ Dokkan Battle and put these teams to use, whether its a team you plan to make after aquirring certain characters you dont yet have, or a team you can test out and take to battle right away.</p>
-                        
-                        </div>
-                    </div>
-                </div>
+                <section className="aboutSection">
+                    <h2>What is Dokkan Alliance?</h2>
+                    <p>
+                        Dokkan Alliance provides you all the tools you'll need to create the ideal team for yourself.
+                        Allowing you to browse all the characters in the game, as well as assemble teams of said characters.
+                    </p>
+                </section>
+            </main>
             <Footer />
         </>
     )}

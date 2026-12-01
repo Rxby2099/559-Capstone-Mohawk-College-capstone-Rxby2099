@@ -78,7 +78,7 @@
 .classTag  { margin-left: auto; color: #cfcfcf; }
 
 .charCardMini {
-    height: 220px;
+    height: 245px;
     padding: 8px;
     overflow: hidden;
 }
@@ -97,10 +97,12 @@
 }
 
 .charCardMini .charCardName {
-    padding-bottom: 8px;
+    margin-bottom: 6px;
+    padding-bottom: 0;
     font-size: 17px;
+    line-height: 1.05;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }

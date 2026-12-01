@@ -30,7 +30,7 @@
 }
 
 .emptyTeamSlot {
-    height: 220px;
+    height: 245px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;

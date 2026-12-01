@@ -1,195 +1,155 @@
-#landingPageWrapper{
-    display: flex;
-    flex: 1;
-    margin: 50px;
-    height: 80%;
-    margin-bottom: 25px;
-}
-
-#newsAndDescripion{
-    flex: 1;
+.landingPage {
     display: flex;
     flex-direction: column;
+    gap: 40px;
+    max-width: 1240px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
 }
 
-#verticalSeparator{
-    width: 2px;
-    background: linear-gradient(to bottom, transparent, #CA3500 20%, #CA3500 80%, transparent);
-    margin-top: 7%;
-}
-
-#horizontalSeparator{
-    background: linear-gradient(to right, transparent, #CA3500 20%, #CA3500 80%, transparent);
-    margin-left: 5%;
-    margin-right: 5%;
-    height: 2px;
-}
-
-#recentUnits{
-    flex: 1;
+.welcomeSection {
     display: flex;
     flex-direction: column;
+    gap: 18px;
+    padding: 36px;
+    background-color: #ffffff;
+    border: 4px solid #111111;
+    box-shadow: 8px 8px 0 #111111;
 }
 
-.titles{
-    text-align: center;
-    font-family: 'Saiyan Sans', sans-serif;
-    font-size: clamp(32px, 6vw, 50px);
-    letter-spacing: 1.5px;
-    -webkit-text-stroke: 1px white;
-    background: linear-gradient(to bottom, #FF8A3D 0%, #CA3500 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+.welcomeLabel {
+    align-self: flex-start;
+    padding: 3px 14px;
+    background-color: #111111;
+    color: #ffc21e;
+    transform: skewX(-12deg);
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
-.subtitles{
-    text-align: center;
-    font-family: 'Saiyan Sans', sans-serif;
-    font-size: clamp(26px, 4.5vw, 40px);
-    letter-spacing: 1.5px;
-    -webkit-text-stroke: 0.5px white;
-    background: linear-gradient(to bottom, #FF8A3D 0%, #CA3500 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+.welcomeTitle {
+    margin: 0;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 76px;
+    line-height: 1;
+    text-transform: uppercase;
 }
 
-#dashboardMessage{
-    margin: 3%;
-    padding: 3%;
-    background-color: #d5ffff ;
-    border: 4px solid #CA3500;
-    border-radius: 8px;
-    justify-content: center;
-    font-size: 16px;
+.welcomeTitle span {
+    color: #ff8a1e;
+    -webkit-text-stroke: 2px #111111;
 }
 
-#dashboardMessage p{
-    color: #CA3500;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+.welcomeSection p {
+    max-width: 640px;
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.6;
 }
 
-#recentIcons{
+.quickLinks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.quickLink {
+    min-height: 72px;
+    padding: 0 24px;
+    font-style: normal;
+    text-transform: none;
+}
+
+.quickLink strong {
+    display: block;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.quickLink small {
+    display: block;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #cfcfcf;
+}
+
+.quickLink span[aria-hidden="true"] {
+    font-size: 26px;
+}
+
+.recentUnitsSection {
     display: flex;
     flex-wrap: wrap;
-    margin: 3%;
-    padding: 3%;
-    justify-content: center; 
-    border-radius: 8px;
-    background-color: #d5ffff;
-    border: 4px solid #CA3500;
-
+    align-items: flex-start;
+    gap: 28px;
 }
 
-#dashboardMessage,
-#recentIcons{
-    flex: 1;
-}
-
-#informationSection{
-    min-height: 80vh;
-    margin: 50px;
-    
-}
-
-#infoGrid{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 3%;
-    padding: 3%;
-    
-}
-
-#infoGrid div{
-    text-align: center;
-    min-height: 60vh;
-    padding: 3%;
-    background-color: #d5ffff ;
-    border: 4px solid #CA3500;
-    border-radius: 8px;
+.recentUnitsContent {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 560px;
     min-width: 0;
-    overflow-wrap: break-word;
-    text-align: left;
 }
 
-#infoGrid p, #infoGrid ul{
-    color: #CA3500;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+.recentUnitsHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
 }
 
-#cardsCol ul{
-    margin: 0;
-    padding-left: 10px;
-}
-
-#cardsCol li{
-    list-style: circle;
-    list-style-position: inside;
+.seeAllLink {
+    color: #111111;
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 17px;
+    text-transform: uppercase;
 }
 
 .recents {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 20px;
-    margin: 20px 0;
 }
 
-.cardItem{
-    break-inside: avoid;
+.aboutSection {
+    padding: 28px 32px;
+    background-color: #ffffff;
+    border: 4px solid #111111;
 }
 
-.cardItem a{
-    color: inherit;
-    text-decoration: none;
+.aboutSection h2 {
+    margin: 0 0 12px;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 28px;
+    text-transform: uppercase;
 }
 
-.cardItem a:hover{
-    text-decoration: underline;
-}
-
-.cardTitle{
-    font-size: 14px;
-}
-
-
-@media (max-width: 900px) {
-    #landingPageWrapper{
-        flex-direction: column;
-        height: auto;
-        margin: 20px;
-    }
-
-    #verticalSeparator{
-        width: 80%;
-        height: 2px;
-        margin: 20px auto;
-        background: linear-gradient(to right, transparent, #CA3500 20%, #CA3500 80%, transparent);
-    }
-
-    #informationSection{
-        margin: 20px;
-        min-height: auto;
-    }
-
-    #infoGrid{
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 0;
-    }
-
-    #infoGrid div{
-        min-height: auto;
-    }
+.aboutSection p {
+    max-width: 860px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
 }
 
 @media (max-width: 560px) {
-    #recentIcons{
-        --columns: 1;
-        background-image: none;
+    .welcomeSection {
+        padding: 24px;
+    }
+
+    .welcomeTitle {
+        font-size: 44px;
     }
 }
-
-

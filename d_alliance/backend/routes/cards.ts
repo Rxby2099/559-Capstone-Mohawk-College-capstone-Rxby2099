@@ -6,7 +6,7 @@ const cardRouter = Router();
 
 const PAGE_SIZE = 100;
 const MAX_IDS = 50;
-const RECENT_COUNT = 20;
+const RECENT_COUNT = 12;
 
 /**
  * Conditions in place to make sure only playable cards are displayed, due to 
