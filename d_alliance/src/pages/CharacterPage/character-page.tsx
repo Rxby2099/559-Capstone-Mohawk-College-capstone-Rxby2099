@@ -51,66 +51,92 @@ export default function CharacterPage() {
     return(
         <>
             <Header/>
-            <div className='characterContainer'>
-                {loading && <p>Loading...</p>}
-                {error && <p>{error}</p>}
+            <main className="characterPage">
+                <Link to="/cards" className="halftoneButton backToCards"><span>‹ Back to cards</span></Link>
+
+                {loading && <p className="pageStatus">Loading...</p>}
+                {error && <p role="alert" className="pageStatus">{error}</p>}
 
                 {character && (
-                    <div>
-                        <h1 className='characterTitle'>{character.title}</h1>
-                        <h1 className='characterName'>{character.name}</h1>
-                        {isAdmin && (
-                            <Link to={`/admin/characters/${character.id}/edit`} className='editCharacterButton'>
-                                Edit Character
-                            </Link>
-                        )}
-                        <br></br>
-                        <div className='leaderSkillSection'>
-                            <h3>--Leader Skill--</h3>
-                            <p>{character.leaderSkill}</p>
-                        </div>
-                        <br></br>
-                        <div className='statsSection'>
-                            <h3>--Stats--</h3>
-                            <table className='statsTable'>
-                                <thead>
-                                    <tr><th></th><th>HP</th><th>ATK</th><th>DEF</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                    <td><strong>55%</strong>&nbsp;</td>
-                                        <td>{character.stats.fiftyFive.hp}</td>
-                                        <td>{character.stats.fiftyFive.atk}</td>
-                                        <td>{character.stats.fiftyFive.def}</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Rainbow</strong>&nbsp;</td>
-                                        <td>{character.stats.rainbow.hp}</td>
-                                        <td>{character.stats.rainbow.atk}</td>
-                                        <td>{character.stats.rainbow.def}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <br></br>
-                        <div className='superSection'>
-                            {character.supers.map((s, i) => (
-                                <div key = {i} className='superItem'>
-                                    <strong>--Super Attack: {s.name} ({s.kiNeeded} Ki)--</strong>
-                                    <p>{s.description}</p>
-                                </div>
-                            ))}
-                        </div>
-                        <br></br>
-                        {character.passive && (
-                            <div className='passiveSection'>
-                                <h3>--Passive Skill: {character.passive.name}--</h3>
-                                <p>{character.passive.description}</p>
+                    <>
+                        <section className="characterHero">
+                            <div className="characterArtFrame">
+                                <div className="characterArt artFocus" aria-hidden="true"></div>
                             </div>
-                        )}
-                    </div>
+
+                            <div className="characterInfo">
+                                <div className="slantBanner"><span>{character.title}</span></div>
+
+                                <div className="characterNamePanel">
+                                    <h1 className="characterName">{character.name}</h1>
+                                    <div className="characterTags">
+                                        <span className={`typeTag type${character.type.toUpperCase()}`}>{character.type.toUpperCase()}</span>
+                                        <span className="characterClassTag">{character.class.toUpperCase()}</span>
+                                        {isAdmin && (
+                                            <Link to={`/admin/characters/${character.id}/edit`} className="editCharacterLink">Edit Character</Link>
+                                        )}
+                                    </div>
+                                </div>
+
+                                <div className="statsPanel">
+                                    <h2>Stats</h2>
+                                    <div className="statsScroll">
+                                        <table className="statsTable">
+                                            <thead>
+                                                <tr><td></td><th scope="col">HP</th><th scope="col">ATK</th><th scope="col">DEF</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">55%</th>
+                                                    <td>{character.stats.fiftyFive.hp}</td>
+                                                    <td>{character.stats.fiftyFive.atk}</td>
+                                                    <td>{character.stats.fiftyFive.def}</td>
+                                                </tr>
+                                                <tr className="rainbowRow">
+                                                    <th scope="row">Rainbow</th>
+                                                    <td>{character.stats.rainbow.hp}</td>
+                                                    <td>{character.stats.rainbow.atk}</td>
+                                                    <td>{character.stats.rainbow.def}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div className="skillPanels">
+                            <article className="skillPanel">
+                                <div className="skillHeading"><h2>Leader Skill</h2></div>
+                                <div className="skillBody"><p>{character.leaderSkill}</p></div>
+                            </article>
+
+                            {character.supers.map((s, i) => (
+                                <article key={i} className="skillPanel">
+                                    <div className="skillHeading">
+                                        <h2>Super Attack</h2>
+                                        <span className="kiTag">{s.kiNeeded} Ki</span>
+                                    </div>
+                                    <div className="skillBody">
+                                        <h3>{s.name}</h3>
+                                        <p>{s.description}</p>
+                                    </div>
+                                </article>
+                            ))}
+
+                            {character.passive && (
+                                <article className="skillPanel">
+                                    <div className="skillHeading"><h2>Passive Skill</h2></div>
+                                    <div className="skillBody">
+                                        <h3>{character.passive.name}</h3>
+                                        <p>{character.passive.description}</p>
+                                    </div>
+                                </article>
+                            )}
+                        </div>
+                    </>
                 )}
-            </div>
+            </main>
             <Footer/>
         </>
     )

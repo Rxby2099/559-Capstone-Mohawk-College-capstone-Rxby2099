@@ -1,134 +1,247 @@
-.characterContainer {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 2%;
+.characterPage {
+    max-width: 1240px;
+    width: 100%;
     box-sizing: border-box;
-    overflow-wrap: anywhere;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
 }
 
-
-.characterContainer h1,
-.characterContainer h3 {
-    font-weight: bold;
+.backToCards {
+    display: inline-flex;
+    gap: 10px;
+    min-height: 44px;
+    margin-bottom: 22px;
+    transform: skewX(-12deg);
 }
 
-.characterTitle {
-    margin: 0;
-    text-align: center;
-    font-size: clamp(16px, 3vw, 22px);
-    color: #CA3500;
+.backToCards span {
+    display: block;
+    transform: skewX(12deg);
+}
+
+.pageStatus {
+    padding: 20px;
+    background-color: #ffffff;
+    border: 3px solid #111111;
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.characterHero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 28px;
+}
+
+.characterArtFrame {
+    flex: 1 1 400px;
+    display: flex;
+    padding: 14px;
+    background-color: #111111;
+}
+
+.characterArt {
+    flex: 1;
+    min-height: 440px;
+    background-color: #e9f6ff;
+}
+
+.characterInfo {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.characterInfo .slantBanner {
+    align-self: flex-start;
+}
+
+.characterInfo .slantBanner span {
+    font-size: 22px;
+}
+
+.characterNamePanel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 24px;
+    background-color: #ffffff;
+    border: 4px solid #111111;
 }
 
 .characterName {
-    margin: 2px 0 16px;
-    text-align: center;
-    font-size: clamp(22px, 4vw, 30px);
-    line-height: 1.2;
-    color: #CA3500;
-}
-
-.leaderSkillSection,
-.statsSection,
-.superItem,
-.passiveSection {
-    margin-bottom: 16px;
-    padding: 14px 18px;
-    border: 4px solid #CA3500;
-    border-radius: 10px;
-    background-color: #d5ffff;
-    color: #000000;
-}
-
-.leaderSkillSection h3,
-.statsSection h3,
-.passiveSection h3,
-.superItem strong {
-    display: block;
-    margin: 0 0 8px;
-    font-size: 16px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #CA3500;
-}
-
-.leaderSkillSection p,
-.superItem p,
-.passiveSection p {
     margin: 0;
-    line-height: 1.5;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 800;
+    font-size: 50px;
+    line-height: 1.05;
 }
 
-.statsSection {
+.characterTags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.characterTags .typeTag,
+.characterClassTag {
+    padding: 3px 12px;
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.characterTags .typeTag {
+    border: 2px solid #111111;
+    border-left-width: 8px;
+}
+
+.characterClassTag {
+    background-color: #111111;
+    color: #ffd23e;
+}
+
+.editCharacterLink {
+    margin-left: auto;
+    font-weight: 700;
+    font-size: 15px;
+    color: #1e5bc6;
+}
+
+.statsPanel {
+    padding: 18px 22px;
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.statsPanel h2 {
+    margin: 0 0 10px;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
+    color: #ffa31e;
+}
+
+.statsScroll {
     overflow-x: auto;
 }
 
 .statsTable {
     width: 100%;
     border-collapse: collapse;
-    text-align: center;
+    font-family: 'Kanit', sans-serif;
 }
 
-.statsTable th {
-    padding: 6px 10px;
-    color: #ffffff;
-    background-color: #CA3500;
-    overflow-wrap: normal;
+.statsTable thead th {
+    padding: 8px 6px;
+    text-align: right;
+    font-size: 15px;
+    border-bottom: 2px solid #444444;
+}
+
+.statsTable tbody th {
+    padding: 10px 6px;
+    text-align: left;
+    font-size: 16px;
+    color: #cfcfcf;
 }
 
 .statsTable td {
-    padding: 8px 10px;
-    border-bottom: 1px solid #CA350033;
-    overflow-wrap: normal;
+    padding: 10px 6px;
+    text-align: right;
+    font-size: 22px;
+    font-weight: 600;
 }
 
-.statsTable tbody tr:last-child td {
-    border-bottom: none;
+.statsTable tbody tr:first-child {
+    border-bottom: 1px solid #333333;
 }
 
-.statsTable td:first-child {
-    text-align: left;
+.rainbowRow th {
+    font-style: italic;
+    text-transform: uppercase;
+    color: #ffa31e;
 }
 
-.editCharacterButton {
-    display: block;
-    width: fit-content;
-    margin: 0 auto 1rem;
-    padding: 9px 16px;
-    font-size: 16px;
-    font-weight: 500;
+.rainbowRow td {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffd23e;
+}
+
+.skillPanels {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 34px;
+}
+
+.skillPanel {
+    padding: 12px;
+    background-color: #111111;
+}
+
+.skillHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 6px 12px;
+}
+
+.skillHeading h2 {
+    margin: 0;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
     color: #ffffff;
-    background-color: #CA3500;
-    border: 1px solid #ffffff;
-    border-radius: 8px;
-    text-decoration: none;
 }
 
-.editCharacterButton:hover {
-    color: #CA3500;
+.kiTag {
+    padding: 2px 10px;
+    background-color: #3fb6ff;
+    color: #111111;
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+.skillBody {
+    padding: 16px 18px;
     background-color: #ffffff;
-    border-color: #CA3500;
+}
+
+.skillBody h3 {
+    margin: 0 0 6px;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.skillBody p {
+    max-width: 860px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
 }
 
 @media (max-width: 560px) {
-    .leaderSkillSection,
-    .statsSection,
-    .superItem,
-    .passiveSection {
-        padding: 10px 12px;
-        border-width: 3px;
+    .characterName {
+        font-size: 36px;
     }
 
-    .leaderSkillSection h3,
-    .statsSection h3,
-    .passiveSection h3,
-    .superItem strong {
-        font-size: 14px;
-        letter-spacing: 0.5px;
-    }
-
-    .statsTable th,
-    .statsTable td {
-        padding: 6px 4px;
-        font-size: 14px;
+    .characterArt {
+        min-height: 260px;
     }
 }
