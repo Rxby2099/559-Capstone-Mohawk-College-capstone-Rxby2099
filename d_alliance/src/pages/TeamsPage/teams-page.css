@@ -1,28 +1,27 @@
 .teamsPageContainer {
-    padding: 2%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 28px;
+    max-width: 1240px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
 }
 
-.teamsTitle {
-    text-align: center;
-    font-family: 'Saiyan Sans', sans-serif;
-    font-size: clamp(32px, 6vw, 50px);
-    letter-spacing: 1.5px;
-    -webkit-text-stroke: 1px white;
-    background: linear-gradient(to bottom, #FF8A3D 0%, #CA3500 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+.teamsContent {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 560px;
+    min-width: 0;
 }
 
-.createTeamButton {
-    display: block;
-    margin: 0 auto 12px;
-    padding: 8px 16px;
-    font-size: 18px;
-    font-weight: 500;
-    color: #ffffff;
-    background-color: #CA3500;
-    border: 1px solid #ffffff;
-    border-radius: 8px;
+.teamsHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
 }

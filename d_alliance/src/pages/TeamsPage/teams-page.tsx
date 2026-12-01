@@ -10,6 +10,7 @@ import DeleteTeam from '@/components/forms/delete-forms/delete-team-form'
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/context/AuthContext'
 import { fetchTeamsAndCharacters, type Team } from '@/lib/teams'
+import PaintTitle from '@/components/paint-title/paint-title'
 
 export default function TeamsPage() {
     const {user} = useAuth();
@@ -37,11 +38,15 @@ export default function TeamsPage() {
     return(
         <>
             <Header/>
-                <div className='teamsPageContainer'>
-                    <h1 className='teamsTitle'>Teams</h1>
-                    <button type='button' className='createTeamButton' onClick={() => setShowCreateTeam(true)}>
-                        Create Team
-                    </button>
+            <div className='teamsPageContainer'>
+                <PaintTitle text="Teams" />
+                <div className='teamsContent'>
+                    <div className='teamsHeader'>
+                        <div className="slantBanner"><span>My Teams · {teams.length}</span></div>
+                        <button type='button' className='createTeamButton slantButton' onClick={() => setShowCreateTeam(true)}>
+                            <span>Create Team</span>
+                        </button>
+                    </div>
                     {showCreateTeam && (
                         <CreateTeam
                             onClose={() => setShowCreateTeam(false)}
@@ -59,6 +64,7 @@ export default function TeamsPage() {
                         <DeleteTeam team = {deletingTeam} onClose={() => setDeletingTeamId(null)} onChanged={loadTeams} />
                     )}
                 </div>
+            </div>
             <Footer/>
         </>
     )
