@@ -75,7 +75,7 @@ export default function AdminPage(){
         <>
         <Header />
         <div className="adminPageContainer">
-            <h1 className="title">Manage Users</h1>
+            <h1 className="title slantBanner"><span>Manage Users</span></h1>
             {loading && <p>Loading...</p>}
             {error && <p>{error}</p>}
             
@@ -96,7 +96,7 @@ export default function AdminPage(){
                         <tr key = {user.id} className="userItem">
                             <td>{user.username}</td>
                             <td>{user.email}</td>
-                            <td>{user.role}</td>
+                            <td><span className={`roleTag role${user.role.toUpperCase()}`}>{user.role}</span></td>
                             <td>{new Date(user.created_at).toLocaleDateString()}</td>
                             <td><button type='button' aria-label = 'Delete user' onClick={() => setDeletingUserId(user.id)}><Trash2 size={16} /></button></td>
                         </tr>
@@ -107,9 +107,9 @@ export default function AdminPage(){
             </div>
             
             <div className = "listButtons">
-                <button onClick={handleBackButton} disabled = {page <= 1 || loading} className='backButton'>BACK</button>
-                <span>&nbsp;Page {page} / {totalPages}&nbsp;</span>
-                <button onClick={handleNextButton} disabled = {page >= totalPages || loading}className='nextButton'>NEXT</button>
+                <button onClick={handleBackButton} disabled = {page <= 1 || loading} className='backButton halftoneButton'><span>&lsaquo; Back</span></button>
+                <span>Page {page} / {totalPages}</span>
+                <button onClick={handleNextButton} disabled = {page >= totalPages || loading}className='nextButton halftoneButton'><span>NEXT</span></button>
             </div>
             
             {deletingUser && (
