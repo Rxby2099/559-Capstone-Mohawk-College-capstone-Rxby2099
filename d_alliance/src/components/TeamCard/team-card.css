@@ -22,18 +22,33 @@
 }
 
 .teamArray {
-    display: flex;
-    flex-direction: column;
-    background-color: #f07800;
-    border-radius: 0px 0px 8px 8px;
-    padding: 6px 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    padding: 16px;
+    background-color: #ffffff;
 }
 
-.teamSlot {
-    color: #000000;
-    padding: 4px 0;
-    text-decoration: none;
-    display: block
+.emptyTeamSlot {
+    height: 220px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 3px dashed #9a9a9a;
+    color: #6a6a6a;
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.emptyTeamSlot span {
+    font-size: 30px;
+    line-height: 1;
 }
 
 .teamSlot:hover { text-decoration: underline; }

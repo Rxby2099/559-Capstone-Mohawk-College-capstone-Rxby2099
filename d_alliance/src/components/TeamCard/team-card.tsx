@@ -1,7 +1,7 @@
 import './team-card.css'
 import { Link } from 'react-router-dom'
 import { Pencil, Trash2 } from 'lucide-react'
-
+import CharacterCard from '@/components/character-card/character-card';
 
 // To be added to as external db is connected to
 type TeamMember = {
@@ -31,15 +31,15 @@ export default function TeamCard({name, members = [], onEdit, onDelete }: TeamCa
                 <div className='teamArray'>
                     {Array.from({ 
                         length: TEAM_SIZE }).map((_, i) =>  {
-                          const member = members[i];
-                          return member ? (
-                            <Link key = {member.id} to ={`/characters/${member.id}`} className = "teamSlot">
-                                <span className = "slotTitle">{member.title}&nbsp;|&nbsp;</span>
-                                <span className = "slotName">{member.name}</span>
-                            </Link>
-                          )  : (
-                            <div key ={`empty-${i}`} className='teamSlot emptyTeamSlot'>Empty Slot</div>
-                          );
+                            const member = members[i];
+                            return member ? (
+                                <CharacterCard key={member.id} id={member.id} name={member.name} title={member.title} size="mini" />
+                            ) : (
+                                <div key={`empty-${i}`} className="emptyTeamSlot">
+                                    <span aria-hidden="true">+</span>
+                                    Empty Slot
+                                </div>
+                            );
                         }
                         )}
                 </div>

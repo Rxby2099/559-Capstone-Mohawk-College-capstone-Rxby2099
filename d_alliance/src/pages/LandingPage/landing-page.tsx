@@ -6,6 +6,7 @@ import { API_URL } from '@/lib/api';
 import { type Card } from '../CardsPage/cards-page';
 import Header from '@/components/header-&-footer/header'
 import Footer from '@/components/header-&-footer/footer'
+import CharacterCard from '@/components/character-card/character-card';
 
 /**
  * The dasaboard of Dokkan alliance where the user will be greeted with:
@@ -97,12 +98,7 @@ export default function LandingPage() {
                         {loading && <p>Loading...</p>}
                         {error && <p role='alert'>{error}</p>}
                         {cards.map(card => (
-                            <div key = {card.id} className = "cardItem">
-                                <Link to={`/characters/${card.id}`}>
-                                    <span className="cardTitle">{card.title}&nbsp;|&nbsp;</span>
-                                    <span className="cardName">{card.name}</span>
-                                </Link>
-                            </div>
+                            <CharacterCard key={card.id} id={card.id} name={card.name} title={card.title} />
                         ))}
                         </div>
                     </div>
