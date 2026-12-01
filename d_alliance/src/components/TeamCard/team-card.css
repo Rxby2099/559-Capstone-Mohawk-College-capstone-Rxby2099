@@ -47,7 +47,8 @@
 
 .teamArray {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 210px));
+    justify-content: center;
     gap: 14px;
     padding: 16px;
     background-color: #ffffff;
@@ -80,4 +81,10 @@
     background-color: #ffffff;
     border: 4px solid #111111;
     box-shadow: 8px 8px 0 #111111;
+}
+
+@media (max-width: 560px) {
+    .teamArray {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }

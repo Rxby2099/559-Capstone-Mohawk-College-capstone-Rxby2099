@@ -124,7 +124,7 @@ export default function AddCharacterPage(){
         <>
             <Header/>
                 <div className="characterFormContainer">
-                    <h1 className='characterFormTitle'>{isEdit ? 'Edit Character' : 'Add Character'}</h1>
+                    <h1 className='characterFormTitle slantBanner'><span>{isEdit ? 'Edit Character' : 'Add Character'}</span></h1>
 
                     <form className='characterForm' onSubmit={handleSubmit}>
                         <label htmlFor='name'>Name</label>
@@ -205,7 +205,7 @@ export default function AddCharacterPage(){
 
                         {errMsg && <p role = 'alert'>{errMsg}</p>}
 
-                        <button type = 'submit' disabled = {saving}>{isEdit ? 'Save Changes' : 'Create Character'}</button>
+                        <button type = 'submit' disabled = {saving}><span>{isEdit ? 'Save Changes' : 'Create Character'}</span></button>
                     </form>
                 </div>
             <Footer/>

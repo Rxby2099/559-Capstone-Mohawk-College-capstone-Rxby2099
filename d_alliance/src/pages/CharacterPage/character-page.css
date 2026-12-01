@@ -244,4 +244,31 @@
     .characterArt {
         min-height: 260px;
     }
+
+    .characterPage {
+        padding: 24px 14px 60px;
+    }
+
+    .statsPanel {
+        padding: 14px;
+    }
+
+    .statsTable thead th {
+        padding: 6px 4px;
+        font-size: 13px;
+    }
+
+    .statsTable tbody th {
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+
+    .statsTable td {
+        padding: 8px 4px;
+        font-size: 18px;
+    }
+
+    .rainbowRow td {
+        font-size: 20px;
+    }
 }
