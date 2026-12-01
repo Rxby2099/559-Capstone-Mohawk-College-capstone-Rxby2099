@@ -1,6 +1,5 @@
 import './landing-page.css'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { API_URL } from '@/lib/api';
 
 import { type Card } from '../CardsPage/cards-page';

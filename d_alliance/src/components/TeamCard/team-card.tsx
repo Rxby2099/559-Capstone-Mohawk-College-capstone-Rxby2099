@@ -1,5 +1,4 @@
 import './team-card.css'
-import { Link } from 'react-router-dom'
 import { Pencil, Trash2 } from 'lucide-react'
 import CharacterCard from '@/components/character-card/character-card';
 
