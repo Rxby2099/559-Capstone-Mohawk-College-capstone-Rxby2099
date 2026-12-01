@@ -55,6 +55,7 @@ export default function CardsPage() {
     const [category, setCategory] = useState('')
     const [categories, setCategories] = useState<Category[]>([]);
     const { isAdmin } = useAuth();
+    const [total, setTotal] = useState(0);
 
     useEffect(() => {
         fetch(`${API_URL}/api/cards/categories`).then(res => (res.ok ? res.json() : []))
@@ -95,6 +96,7 @@ export default function CardsPage() {
 
                 setCards(json.data);
                 setTotalPages(json.totalPages);
+                setTotal(json.total);
             }
             catch(err){
                 if(!cancelled){

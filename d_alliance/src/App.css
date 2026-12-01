@@ -37,3 +37,125 @@ main, .pageContent {
 button, a {
     cursor: pointer;
 }
+
+/* ---------- blue slanted banner ---------- */
+.slantBanner {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 0 12px;
+    padding: 12px 40px;
+    background-color: #3fb6ff;
+    border: 3px solid #111111;
+    box-shadow: 6px 6px 0 #111111;
+    transform: skewX(-14deg);
+    overflow: hidden;
+}
+
+.slantBanner::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background-image: radial-gradient(#ffffff59 1px, transparent 1.4px);
+    background-size: 5px 5px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000000);
+    mask-image: linear-gradient(90deg, transparent 30%, #000000);
+}
+
+.slantBanner span {
+    position: relative;
+    display: block;
+    transform: skewX(14deg);
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 30px;
+    color: #ffffff;
+    -webkit-text-stroke: 1.5px #111111;
+    text-shadow: 3px 3px 0 #111111;
+}
+
+/* ---------- slanted buttons (orange by default) ---------- */
+.slantButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 26px;
+    background-color: #ff8a1e;
+    border: 3px solid #111111;
+    box-shadow: 5px 5px 0 #111111;
+    transform: skewX(-12deg);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.slantButton span {
+    display: block;
+    transform: skewX(12deg);
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 19px;
+    text-transform: uppercase;
+    color: #ffffff;
+    -webkit-text-stroke: 1px #111111;
+    text-shadow: 2px 2px 0 #111111;
+}
+
+.slantButton.blue  { background-color: #3fb6ff; }
+.slantButton.red   { background-color: #e0393e; }
+.slantButton.white { background-color: #ffffff; box-shadow: none; }
+.slantButton.white span { color: #111111; -webkit-text-stroke: 0; text-shadow: none; }
+
+.slantButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.halftoneButton {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 0 22px;
+    background-color: #111111;
+    color: #ffffff;
+    border: 0;
+    text-decoration: none;
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 20px;
+    text-transform: uppercase;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.halftoneButton::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background-image: radial-gradient(#ffffff59 1px, transparent 1.4px);
+    background-size: 5px 5px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000000);
+    mask-image: linear-gradient(90deg, transparent 30%, #000000);
+}
+
+.halftoneButton span {
+    position: relative;
+}
+
+.halftoneButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

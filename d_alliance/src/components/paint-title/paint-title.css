@@ -1,0 +1,51 @@
+.paintTitle {
+    position: relative;
+    flex: 0 0 190px;
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+}
+
+.paintTitleStrokes {
+    position: absolute;
+    top: -30px;
+    left: -70px;
+    width: 330px;
+    height: 760px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.paintTitleText {
+    position: relative;
+    margin: 0;
+    writing-mode: vertical-rl;
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 190px;
+    line-height: 0.9;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #7fd6ff;
+    -webkit-text-stroke: 4px #111111;
+    text-shadow: 10px 10px 0 #111111;
+}
+
+@media (max-width: 820px) {
+    .paintTitle {
+        flex-basis: 100%;
+    }
+
+    .paintTitleText {
+        writing-mode: horizontal-tb;
+        font-size: 84px;
+    }
+
+    .paintTitleStrokes {
+        top: -20px;
+        left: 50%;
+        width: 260px;
+        height: 200px;
+        margin-left: -130px;
+    }
+}
