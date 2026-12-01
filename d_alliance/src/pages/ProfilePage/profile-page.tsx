@@ -87,37 +87,39 @@ export default function ProfilePage() {
             <Header/>
             <main id = "pageContentWrapper">
                 <div id = "profileWrapper">
-                    <h1 className='title'>Your Profile Page</h1>
+                <h1 className='visuallyHidden'>Your Profile Page</h1>
                     
                     <div className='profileSection'>
-                        <div className='profilePicSection'>
-                            <div className="profilePicCircle">
-                                <img src = {gokuPic} alt="profile" />
+                        <div className="playerCard">
+                            <div className='profilePicSection'>
+                                <div className="profilePicCircle">
+                                    <img src = {gokuPic} alt="profile" />
+                                </div>
+                                <a href="#" className="changePicLink">Change Picture</a>
                             </div>
-                            <a href="#" className="changePicLink">Change Picture</a>
+                            <div className='informationSection'>
+                                <h2>Username: </h2>
+                                <p>{profile?.username ?? 'Loading...'}</p>
+
+                                <h2>Email: </h2>
+                                <p>{profile?.email ?? 'Loading...'}</p>
+
+                                <h2>Date Joined: </h2>
+                                <p>{profile ? new Date(profile.created_at).toLocaleDateString() : 'Loading...'}</p>
+                                <div className='profileButtons'>
+                                    <button id='editProfile' className='slantButton blue' type='button' onClick={() => setShowEditProfile(true)}><span>Edit Profile</span></button>
+                                    <button id='logoutButton' className='slantButton white' type='button' onClick={handleLogout}><span>Log Out</span></button>
+                                </div>
+
+                                {showEditProfile && (
+                                    <EditProfile 
+                                    onClose={() => setShowEditProfile(false)}
+                                    onUpdate={fetchProfile} />
+                                )}
+                            </div>
                         </div>
-                        <div className='informationSection'>
-                            <h2>Username: </h2>
-                            <p>{profile?.username ?? 'Loading...'}</p>
-
-                            <h2>Email: </h2>
-                            <p>{profile?.email ?? 'Loading...'}</p>
-
-                            <h2>Date Joined: </h2>
-                            <p>{profile ? new Date(profile.created_at).toLocaleDateString() : 'Loading...'}</p>
-                            <button id = 'editProfile' type='button' onClick={ () => setShowEditProfile(true)}>Edit Profile</button>
-
-                            {showEditProfile && (
-                                <EditProfile 
-                                onClose={() => setShowEditProfile(false)}
-                                onUpdate={fetchProfile} />
-                            )}
-                        </div>
-
-                        <div className = "verticalSeparator"></div>
-
                         <div className='teamsSection'>
-                            <h3 id = "teamTitle">Teams</h3>
+                            <h3 id = "teamTitle" className='slantBanner'><span>Teams</span></h3>
                             {teams.map(team => (
                                 <TeamCard key = {team.id} name = {team.name} members = {team.members} onEdit = {() => setEditingTeamId(team.id)} onDelete = {() => setDeletingTeamId(team.id)} />
                             ))}
@@ -129,7 +131,6 @@ export default function ProfilePage() {
                             )}
                         </div>
                     </div>
-                    <button id = 'logoutButton' type='button' onClick={handleLogout}>Logout!</button>
                 </div>
             </main>
             <Footer/>
