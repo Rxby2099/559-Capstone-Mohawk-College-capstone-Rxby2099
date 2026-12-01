@@ -212,7 +212,7 @@ export default function RegistrationForm() {
                         id = "submitButton" 
                         title = "subBtn" 
                         type="submit"
-                >Register</button>
+                ><span>Register</span></button>
                 </div>
                 
             </form>

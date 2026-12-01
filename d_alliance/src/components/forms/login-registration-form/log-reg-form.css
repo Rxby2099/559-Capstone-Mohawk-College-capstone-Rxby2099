@@ -1,96 +1,112 @@
-body {
-    justify-content:center ;
-    display: flex;
-}
 #loginForm form, #registrationForm form {
-    padding: 32px;
-    border: 4px solid #CA3500;
-    border-radius: 8px;
-    background-color: #d5ffff !important;
-    width: 100%;
-    max-width: 500px;
-    
-}
-
-label {
-    display: block;
-    font-size: 20px;
-    font-weight: 500;
-    color: #CA3500;
-    margin-bottom: 6px;
-}
-
-#loginForm input, #registrationForm input{
     width: 100%;
     box-sizing: border-box;
-    padding: 8px 10px;
-    font-size: 14px;
-    border:  1px solid #555555;
-    border-radius: 8px;
-    background-color: #d5ffff;
+    padding: 26px 26px 30px;
+}
+
+#loginForm label, #registrationForm label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: #111111;
+}
+
+#loginForm input, #registrationForm input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 0 12px;
+    font-size: 16px;
+    border: 3px solid #111111;
+    border-radius: 0;
+    background-color: #ffffff;
 }
 
 #loginForm input:focus, #registrationForm input:focus {
-    outline: none;
-    border-color: #CA3500;
-    box-shadow: 0 0 0 3px #CA350026;
+    outline: 3px solid #ff8a1e;
+    outline-offset: 2px;
+    box-shadow: none;
 }
 
-#loginForm form button, #registrationForm form button {
+#loginForm button[type="submit"], #registrationForm button[type="submit"] {
     width: 100%;
-    padding: 9px;
-    font-size: 20px;
-    font-weight: 500;
+    min-height: 56px;
+    margin-top: 6px;
+    background-color: #ff8a1e;
+    border: 3px solid #111111;
+    border-radius: 0;
+    box-shadow: 5px 5px 0 #111111;
+    transform: skewX(-12deg);
+    cursor: pointer;
+}
+
+#loginForm button[type="submit"] span, #registrationForm button[type="submit"] span {
+    display: block;
+    transform: skewX(12deg);
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
     color: #ffffff;
-    background-color: #CA3500 ;
-    border-radius: 8px;
-    border: 1px solid #ffffff;
+    -webkit-text-stroke: 1px #111111;
+    text-shadow: 2px 2px 0 #111111;
 }
 
-#loginForm form button:hover, #registrationForm form button:hover {
-    background: #ffffff;
-    color: #CA3500;
-    border: 1px solid #CA3500;
-}
-
-#passwordToggle {
-    width: auto !important;
-    padding: 6px 8px;
+#loginForm button[type="submit"]:hover, #registrationForm button[type="submit"]:hover {
+    background-color: #ffa31e;
 }
 
 #passwordAndEye {
+    position: relative;
+    margin-bottom: 0 !important;
+}
+
+#passwordAndEye input {
+    padding-right: 50px;
+}
+
+#passwordToggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background-color: transparent;
+    color: #111111;
+    cursor: pointer;
 }
 
-#passwordErrorStr{
-    color: red;
-    font-family: sans-serif;
-    font-size: 12px;
+#passwordErrorStr, #emailErrorStr, #usernameErrorStr {
+    margin: 6px 0 0;
+    font-weight: 700;
+    font-size: 14px;
+    color: #c4161c;
 }
 
-#emailErrorStr{
-    color: red;
-    font-family: sans-serif;
-    font-size: 12px;
+#loginForm div, #registrationForm div {
+    margin-bottom: 18px;
 }
 
-#usernameErrorStr{
-    color: red;
-    font-family: sans-serif;
-    font-size: 12px;
+#loginForm .titleText, #registrationForm .titleText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
-#registrationForm div {
-    margin-bottom: 20px;
-}
-
-#loginForm div {
-    margin-bottom: 20px;
-}
-
-.titleText{
+.titleText {
     text-align: center;
     font-family: 'Saiyan Sans', sans-serif;
     font-size: 40px;
@@ -101,21 +117,3 @@ label {
     -webkit-text-fill-color: transparent;
     color: transparent;
 }
-  
-#loginForm div {
-    margin-bottom: 20px;
-}
-
-#loginForm a{
-    color: #CA3500;
-    font-size: 11px;
-}
-
-#loginForm a:hover{
-    color:#6c1d00 ;
-}
-
-#loginForm p{
-    font-size: 11px;
-}
-

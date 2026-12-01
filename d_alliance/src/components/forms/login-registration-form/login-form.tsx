@@ -84,7 +84,7 @@ export default function LoginForm() {
                 </div>
 
                 <div id = "loginButton">
-                    <button type="submit">Sign in</button>
+                    <button type="submit"><span>Sign in</span></button>
                 </div>
                 
             </form>
