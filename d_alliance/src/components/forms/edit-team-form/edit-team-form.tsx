@@ -117,8 +117,8 @@ export default function EditTeam({ team, onClose, onChanged }: EditTeamProps){
 
     return(
         <div className="modalOverlay">
-            <div className="editTeamForm">
-                <h1 className="titleText">{team.name}</h1>
+            <div className="editTeamForm modalBox" role="dialog" aria-modal="true">
+                <h1 className="modalTitle">{team.name}</h1>
 
                 <div className="editTeamSlots">
                     {team.members.map((member, i) => (
@@ -126,14 +126,25 @@ export default function EditTeam({ team, onClose, onChanged }: EditTeamProps){
                             key = {i}
                             type = "button"
                             className={i === selectedSlot ? 'editSlot selectedSlot' : 'editSlot'}
+                            aria-pressed = {i === selectedSlot}
                             onClick = {() => setSelectedSlot(i)}>
-                            {member ? `${member.title} | ${member.name}` : 'Empty Slot'}
+                            <span className="editSlotNumber" aria-hidden = "true">Slot {i + 1}</span> 
+                            {member ? (
+                                <div>
+                                    <span className={`editSlotArt ${['artTone', 'artFocus', 'artSpeed'][member.id % 3]}`} aria-hidden="true"></span>
+                                    <span className="editSlotTitle">{member.title}</span>
+                                    <span className="visuallyHidden"> | </span>
+                                    <span className="editSlotName">{member.name}</span>
+                                </div> 
+                            ) : (
+                                <span className="editSlotEmpty"><span aria-hidden = "true">+ </span>Empty Slot</span>
+                            )}
                         </button>
                     ))}
                 </div>
 
-                <button type = "button" onClick = {handleRemove} disabled={saving || team.members[selectedSlot] === null}>
-                     Remove from slot {selectedSlot + 1}   
+                <button type = "button" className="slantButton blue" onClick = {handleRemove} disabled={saving || team.members[selectedSlot] === null}>
+                    <span>Remove from slot {selectedSlot + 1}</span>
                 </button> 
                 
                 <form onSubmit={handleSearch}>
@@ -147,8 +158,8 @@ export default function EditTeam({ team, onClose, onChanged }: EditTeamProps){
                         value = {searchInput}
                         onChange={(e) => setSearchInput(e.target.value)}>
                     </input>
-                    <button type = "submit">Search</button>
-                    <button type = "button" onClick={onClose}>Close</button>
+                    <button type = "submit" className="slantButton blue"><span>Search</span></button>
+                    
                 </form>
 
                 {error && <p role = "alert">{error}</p>}
@@ -157,11 +168,13 @@ export default function EditTeam({ team, onClose, onChanged }: EditTeamProps){
                 <div className="editTeamResults">
                     {search && results.map(card => (
                         <button key ={card.id} type = "button" className="editResult" disabled = {saving} onClick={() => handlePick(card)}>
-                            {card.title} | {card.name}
+                            <span className="editResultText">{card.title} | {card.name}</span>
                         </button>
                     ))}
                 </div>
-                
+                <div className="modalButtons">
+                    <button type = "button" className="slantButton white" onClick={onClose}><span>Close</span></button>
+                </div>
             </div>
         </div>
     )

@@ -1,46 +1,179 @@
-.editTeamForm {
-    padding: 24px;
-    border: 4px solid #CA3500;
-    border-radius: 8px;
-    background-color: #d5ffff;
-    width: 100%;
-    max-width: 560px;
-    max-height: 90vh;
-    overflow-y: auto;
+.modalBox.editTeamForm {
+    max-width: 720px;
 }
 
-.editTeamForm button {
-    padding: 8px;
-    font-size: 16px;
+.editTeamSlots {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0 14px;
+}
+
+.editSlot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 150px;
+    box-sizing: border-box;
+    padding: 6px;
+    overflow: hidden;
+    background-color: #111111;
     color: #ffffff;
-    background-color: #CA3500;
-    border: 1px solid #ffffff;
-    border-radius: 8px;
+    border: 0;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
 }
 
-.editTeamSlots,
+.editSlotNumber {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    z-index: 1;
+    padding: 0 6px;
+    background-color: #ffffff;
+    color: #111111;
+    border: 2px solid #111111;
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.editSlotArt {
+    display: block;
+    flex: none;
+    height: 60px;
+    background-color: #e9f6ff;
+}
+
+.editSlotTitle {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #cfcfcf;
+}
+
+.editSlotName {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.1;
+}
+
+.selectedSlot {
+    outline: 4px solid #ff8a1e;
+    outline-offset: 3px;
+}
+
+.selectedSlot .editSlotNumber {
+    background-color: #ff8a1e;
+}
+
+.editSlot:has(.editSlotEmpty) {
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #6a6a6a;
+    border: 3px dashed #9a9a9a;
+}
+
+.editSlotEmpty {
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.editTeamForm .removeSlotButton.slantButton span {
+    color: #c4161c;
+}
+
+.editTeamForm form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 8px 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 3px solid #111111;
+}
+
+.editTeamForm label {
+    grid-column: 1 / -1;
+    font-family: 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+.editTeamForm input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 0 12px;
+    font-size: 16px;
+    border: 3px solid #111111;
+}
+
+.editTeamForm input:focus {
+    outline: 3px solid #ff8a1e;
+    outline-offset: 2px;
+}
+
 .editTeamResults {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin: 12px 0;
-}
-
-.editTeamResults {
-    max-height: 240px;
+    gap: 8px;
+    max-height: 300px;
     overflow-y: auto;
+    margin-top: 12px;
 }
 
-.editTeamForm .editSlot,
-.editTeamForm .editResult {
+.editResult {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 10px;
+    background-color: #ffffff;
+    color: #111111;
+    border: 3px solid #111111;
     text-align: left;
+    font-family: inherit;
+    cursor: pointer;
 }
 
-.editTeamForm .editSlot {
-    color: #000000;
-    background-color: #f07800;
+.editResult:hover {
+    background-color: #fff3e2;
 }
 
-.editTeamForm .selectedSlot {
-    outline: 3px solid #000000;
+.editResult:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.editResultText {
+    flex: 1;
+    min-width: 0;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+@media (max-width: 640px) {
+    .editTeamSlots {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
