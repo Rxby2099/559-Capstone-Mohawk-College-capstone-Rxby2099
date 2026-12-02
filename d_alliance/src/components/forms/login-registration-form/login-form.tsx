@@ -14,7 +14,7 @@ export default function LoginForm() {
     const [loginData, setLoginData] = useState({email: '', password: ''});
     const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate()
-
+    const [error, setError] = useState('');
 
     /**
      * Handles the submission of the user login form, authenticating the 
@@ -27,6 +27,7 @@ export default function LoginForm() {
      */
     async function handleUserLogin(e: SubmitEvent<HTMLFormElement>){    
         e.preventDefault();
+        setError('');
 
         const {error} = await supabase.auth.signInWithPassword({
             email: loginData.email,
@@ -35,11 +36,11 @@ export default function LoginForm() {
 
         if (error){
             console.error('Error signing in: ', error);
+            setError('Incorrect email or password, please try again!')
             return;
         }
 
         navigate("/dashboard");
-        // console.log('User Signed in successfully: ', data);
     }
 
     return (
@@ -81,6 +82,7 @@ export default function LoginForm() {
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
                     </div>
+                    {error && <p role = "alert">{error}</p>}
                 </div>
 
                 <div id = "loginButton">
