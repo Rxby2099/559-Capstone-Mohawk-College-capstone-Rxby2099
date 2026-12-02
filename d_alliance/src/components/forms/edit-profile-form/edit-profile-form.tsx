@@ -117,12 +117,12 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
 
     return (
         <div className="modalOverlay">
-            <div id = "editProfileForm">
+           <div id = "editProfileForm" className="modalBox" role="dialog" aria-modal="true">
+                <h1 className="modalTitle">Edit Profile</h1>
+
                 <div className="profileForms">
                     <form onSubmit={handleUserSubmit}>
-                        <div>
-                            <h1 className = "titleText">Change Username</h1>
-                        </div>
+                        <h2 className="profileFormTitle">Change Username</h2>
 
                         <div id = "usernameSection">
                             <label htmlFor ="username">New Username:</label>
@@ -138,24 +138,20 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
                                 value={newUsername}
                                 onChange={(e) => setNewUsername(e.target.value)}
                             />
-                            {usernameMsg && (
-                                <p role={usernameMsg.type === 'error' ? 'alert' : 'status'}
-                                className={usernameMsg.type === 'success' ? 'successMsg' : undefined}>
-                                    {usernameMsg.text}
-                                </p>
-                            )}
                         </div>
-                        <br></br>
+                        {usernameMsg && (
+                            <p role={usernameMsg.type === 'error' ? 'alert' : 'status'}
+                            className={usernameMsg.type === 'success' ? 'successMsg' : undefined}>
+                                {usernameMsg.text}
+                            </p>
+                        )}
                         <div id = "submitButton">
-                            <button id = "submitButton" title = "subBtn" type="submit">Confirm</button>
+                            <button id = "submitButton" className = "slantButton" title = "subBtn" type="submit"><span>Confirm</span></button>
                         </div>
-                        
                     </form>
 
                     <form onSubmit={handlePasswordSubmit}>
-                        <div>
-                            <h1 className = "titleText">Change Password</h1>
-                        </div>
+                        <h2 className = "profileFormTitle">Change Password</h2>
                         <div id = "passwordSection">
                             <div>
                                 <label htmlFor = "oldPassword">Old Password:</label>
@@ -223,12 +219,13 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
                             </p>
                         )}
                         <div id = "submitButton">
-                            <button id = "submitButton" title = "subBtn" type="submit">Confirm</button>
+                            <button id = "submitButton" className="slantButton" title = "subBtn" type="submit"><span>Confirm</span></button>
                         </div>
                     </form>
                 </div>
-                
-                <button type="button" onClick={onClose} id="cancelButton">Close</button>
+                <div className="modalButtons">
+                    <button type="button" className="slantButton white" onClick={onClose} id="cancelButton"><span>Close</span></button>
+                </div>
             </div>
         </div>
     )
