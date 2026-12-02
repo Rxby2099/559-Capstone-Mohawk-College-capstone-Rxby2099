@@ -67,8 +67,8 @@ export default function CreateTeam({onClose, onCreated}: CreateTeamProps){
                     </div>
                     {errorMsg && <p role = "alert">{errorMsg}</p>}
                     <div className="modalButtons">
-                        <button type = "submit" className="slantButton white" onClick={onClose}><span>Cancel</span></button>
-                        <button type = "button" className="slantButton"><span>Create</span></button>
+                        <button type = "button" className="slantButton white" onClick={onClose}><span>Cancel</span></button>
+                        <button type = "submit" className="slantButton"><span>Create</span></button>
                     </div>   
                 </form>
             </div>
