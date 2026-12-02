@@ -48,9 +48,9 @@ export default function CreateTeam({onClose, onCreated}: CreateTeamProps){
 
     return(
         <div className="modalOverlay">
-            <div id="createTeamForm">
+            <div id="createTeamForm" className="modalBox" role="dialog" aria-modal="true">
                 <form onSubmit={handleSubmit}>
-                    <h1 className="titleText">Create Team</h1>
+                    <h1 className="modalTitle">Create Team</h1>
 
                     <div>
                         <label  htmlFor="teamName">Team Name:</label>
@@ -66,9 +66,10 @@ export default function CreateTeam({onClose, onCreated}: CreateTeamProps){
                         />
                     </div>
                     {errorMsg && <p role = "alert">{errorMsg}</p>}
-                    <br></br>
-                    <button type = "submit">Create</button>
-                    <button type = "button" onClick={onClose}>Cancel</button>
+                    <div className="modalButtons">
+                        <button type = "submit" className="slantButton white" onClick={onClose}><span>Cancel</span></button>
+                        <button type = "button" className="slantButton"><span>Create</span></button>
+                    </div>   
                 </form>
             </div>
         </div>

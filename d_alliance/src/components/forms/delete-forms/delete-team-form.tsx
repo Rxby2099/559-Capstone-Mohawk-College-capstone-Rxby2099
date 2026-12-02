@@ -37,19 +37,19 @@ export default function DeleteTeam({ team, onClose, onChanged }: DeleteTeamProps
 
     return(
         <div className="modalOverlay">
-            <div className = "deleteTeamForm">
-                <h3>Are you sure you want to delete this Team?</h3>
+            <div className = "deleteTeamForm modalBox danger" role="dialog" aria-modal="true">
+                <h3 className="modalTitle">Delete Team?</h3>
+                <p>Are you sure you want to delete the team <strong>{team.name}</strong>? This can't be undone.</p>
                 {error && <p role = "alert">{error}</p>} 
-                <div className="buttonOptions">   
-                    <button type = "button" onClick={handleDelete} disabled = {saving}>
-                        Delete Team
+                <div className="buttonOptions modalButtons">   
+                    <button type = "button" className="slantButton white" onClick = {onClose}>
+                        <span>Cancel</span>
                     </button>
-                    <button type = "button" onClick = {onClose}>
-                        Cancel
+                    <button type = "button" className="slantButton red" onClick={handleDelete} disabled = {saving}>
+                        <span>Delete Team</span>
                     </button>
                 </div>
-            </div>
-            
+            </div> 
         </div>
     )
 }
