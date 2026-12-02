@@ -2,8 +2,13 @@
 
 body {
     background-color: #f3f3f3;
-    background-image: radial-gradient(#d4d4d4 1px, transparent 1.3px);
-    background-size: 6px 6px;
+    background-image:
+        linear-gradient(rgba(243, 243, 243, 0.75), rgba(243, 243, 243, 0.75)),
+        url('/images/DAWallpaper.webp');
+    background-repeat: no-repeat, no-repeat;
+    background-size: auto, cover;
+    background-position: center, center;
+    background-attachment: fixed;
     font-family: 'Barlow', sans-serif;
     font-size: 16px;
     line-height: 1.5;
