@@ -104,6 +104,26 @@
     border-left-width: 8px;
 }
 
+.characterTags .typeAGL { 
+    border-left-color: #3a8ee6; 
+}
+
+.characterTags .typeTEQ { 
+    border-left-color: #2fae55; 
+}
+
+.characterTags .typeINT { 
+    border-left-color: #9a4fe0; 
+}
+
+.characterTags .typeSTR { 
+    border-left-color: #e0393e; 
+}
+
+.characterTags .typePHY { 
+    border-left-color: #f0a020; 
+}
+
 .characterClassTag {
     background-color: #111111;
     color: #ffd23e;
