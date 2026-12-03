@@ -464,6 +464,122 @@
         }
       },
       {
+        "name": "APIT-16 Setup: create throwaway user",
+        "event": [
+         {
+          "listen": "prerequest",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "const stamp = Date.now();",
+            "pm.collectionVariables.set('tempEmail', `apit16_${stamp}@example.com`);",
+            "pm.collectionVariables.set('tempUsername', `apit16_${stamp}`);"
+           ]
+          }
+         },
+         {
+          "listen": "test",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "pm.test('Throwaway user created', () => pm.response.to.have.status(200));"
+           ]
+          }
+         }
+        ],
+        "request": {
+         "method": "POST",
+         "header": [
+          {
+           "key": "Content-Type",
+           "value": "application/json"
+          }
+         ],
+         "url": "{{backendUrl}}/signup",
+         "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"{{tempEmail}}\", \"username\": \"{{tempUsername}}\", \"password\": \"Password_123\"}"
+         }
+        }
+       },
+       {
+        "name": "APIT-16 Setup: find throwaway user id",
+        "event": [
+         {
+          "listen": "test",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+            "const temp = pm.response.json().users.find(u => u.email === pm.collectionVariables.get('tempEmail'));",
+            "pm.test('Throwaway user found', () => pm.expect(temp).to.not.eql(undefined));",
+            "pm.collectionVariables.set('tempUserId', temp.id);"
+           ]
+          }
+         }
+        ],
+        "request": {
+         "method": "GET",
+         "header": [
+          {
+           "key": "Authorization",
+           "value": "Bearer {{adminToken}}"
+          }
+         ],
+         "url": "{{backendUrl}}/api/users"
+        }
+       },
+       {
+        "name": "APIT-16 Admin deletes user",
+        "event": [
+         {
+          "listen": "test",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+            "pm.test('User deleted message', () => pm.expect(pm.response.json().message).to.eql('User deleted'));"
+           ]
+          }
+         }
+        ],
+        "request": {
+         "method": "DELETE",
+         "header": [
+          {
+           "key": "Authorization",
+           "value": "Bearer {{adminToken}}"
+          }
+         ],
+         "url": "{{backendUrl}}/api/users/{{tempUserId}}"
+        }
+      },
+      {
+        "name": "APIT-17 Non-admin blocked from admin endpoint",
+        "event": [
+         {
+          "listen": "test",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "pm.test('Status is 403', () => pm.response.to.have.status(403));",
+            "pm.test('Admins only message', () => pm.expect(pm.response.json().message).to.eql('Admins only'));"
+           ]
+          }
+         }
+        ],
+        "request": {
+         "method": "GET",
+         "header": [
+          {
+           "key": "Authorization",
+           "value": "Bearer {{userToken}}"
+          }
+         ],
+         "url": "{{backendUrl}}/api/users"
+        }
+      },
+      {
         "name": "Cleanup: delete test character",
         "event": [
           {
