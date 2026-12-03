@@ -4,7 +4,7 @@ import { useState, type SubmitEvent } from 'react'
 import { useAuth } from '@/context/AuthContext'
 import supabase from '@/lib/supabase-frontend'
 
-export const AVATARS = [
+const AVATARS = [
     'trunks',
     'ssj3',
     'piccolo',
@@ -68,8 +68,8 @@ export default function ChangePic({ currentPic, onClose, onUpdate}: ChangePicPro
 
     return(
         <div className="modalOverlay">
-            <div className="modalBox">
-                <h1 className="modalTitle">Change Picture</h1>
+            <div id="changePicForm" className="modalBox">
+                <h1 id="changePicTitle" className="modalTitle">Change Picture</h1>
                 <form onSubmit={handlePicSubmit}>
                     <div className="avatarGrid">
                         {AVATARS.map(pic => (
@@ -88,7 +88,7 @@ export default function ChangePic({ currentPic, onClose, onUpdate}: ChangePicPro
 
                     {picMsg && (
                         <p role = {picMsg.type === 'error' ? 'alert' : 'status'}
-                        className= {picMsg.type === 'success' ? 'success<sg' : undefined}>
+                        className= {picMsg.type === 'success' ? 'successMsg' : undefined}>
                             {picMsg.text}
                         </p>
                     )}

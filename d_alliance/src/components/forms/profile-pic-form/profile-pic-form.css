@@ -40,3 +40,8 @@
     outline: 3px solid #1e88e5;
     outline-offset: 3px;
 }
+
+#changePicForm .successMsg {
+    color: #1e7b34;
+    font-weight: 600;
+}
