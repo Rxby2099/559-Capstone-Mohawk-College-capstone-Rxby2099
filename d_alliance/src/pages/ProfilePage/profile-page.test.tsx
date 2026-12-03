@@ -1,5 +1,5 @@
 import ProfilePage from "./profile-page";
-import {render, screen} from '@testing-library/react';
+import {render, screen, waitFor} from '@testing-library/react';
 import {userEvent} from '@testing-library/user-event';
 import supabase from "@/lib/supabase-frontend";
 import { MemoryRouter } from "react-router-dom";
@@ -24,7 +24,7 @@ vi.mock('@/lib/teams', () => ({
 }));
 
 // Fake user that the mocked supabase returns and updates
-let profile = { username: "OldName", email: "email@email.com", created_at: "2026-01-15T00:00:00Z" };
+let profile = { username: "OldName", email: "email@email.com", created_at: "2026-01-15T00:00:00Z", profile_pic: "nameku" };
 
 /**
  * Tests for the profile page: FFT-5 checks the account details are displayed,
@@ -33,7 +33,7 @@ let profile = { username: "OldName", email: "email@email.com", created_at: "2026
 describe("Profile Page Testing", () => {
 
     beforeEach(() => {
-        profile = { username: "OldName", email: "email@email.com", created_at: "2026-01-15T00:00:00Z" };
+        profile = { username: "OldName", email: "email@email.com", created_at: "2026-01-15T00:00:00Z", profile_pic: "nameku" };
 
         (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => ({
             select: () => ({
@@ -65,7 +65,7 @@ describe("Profile Page Testing", () => {
 
         await userEvent.click(screen.getByRole("button", { name: "Edit Profile" }));
         await userEvent.type(screen.getByLabelText("New Username:"), "NewName");
-        await userEvent.click(screen.getByTitle("subBtn"));
+        await userEvent.click(screen.getAllByTitle("subBtn")[0]);
 
         expect(await screen.findByText("NewName")).toBeInTheDocument();
     });

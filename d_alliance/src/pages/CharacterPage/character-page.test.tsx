@@ -7,6 +7,9 @@ const character = {
     id: 1,
     name: "Goku",
     title: "Saiyan Raised on Earth",
+    type: "str",
+    class: "super",
+    openAt: "2015-01-30",
     leaderSkill: "Raises ATK and DEF for all allies.",
     supers: [{ style: "Normal", kiNeeded: 3, name: "Kamehameha", description: "Fires a giant energy wave." }],
     passive: { name: "Warrior's Pride", description: "Raises ATK when attacking." },
@@ -39,7 +42,7 @@ function renderCharacterPage() {
  * FFT-9 checks that all character information is displayed on a single page
  */
 describe("Character Page Testing", () => {
-    test("Testing if name, title, stats and descriptions are displayed", async () => {
+    test("FFT-8: name, title, stats and descriptions are displayed", async () => {
         renderCharacterPage();
 
         expect(await screen.findByText("Goku")).toBeInTheDocument();
@@ -53,13 +56,15 @@ describe("Character Page Testing", () => {
         expect(screen.getByText("Raises ATK when attacking.")).toBeInTheDocument();
     });
 
-    test("Testing if all character information is displayed on a single page", async () => {
+    test("FFT-9: all character information is displayed on a single page", async () => {
         renderCharacterPage();
         await screen.findByText("Goku");
 
-        expect(screen.getByText("--Leader Skill--")).toBeInTheDocument();
-        expect(screen.getByText("--Stats--")).toBeInTheDocument();
-        expect(screen.getByText(/--Super Attack: Kamehameha/)).toBeInTheDocument();
-        expect(screen.getByText(/--Passive Skill: Warrior's Pride/)).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Stats" })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Leader Skill" })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Super Attack" })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Kamehameha" })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Passive Skill" })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Warrior's Pride" })).toBeInTheDocument();
     });
 });
