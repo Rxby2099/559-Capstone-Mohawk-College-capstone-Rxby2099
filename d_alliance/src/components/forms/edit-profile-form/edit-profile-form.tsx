@@ -1,7 +1,7 @@
 import "../login-registration-form/log-reg-form.css"
 import "./edit-profile-form.css"
 
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 import { useAuth } from "@/context/AuthContext";
 import supabase from "@/lib/supabase-frontend";
 import { Eye, EyeOff } from "lucide-react"
@@ -31,7 +31,7 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
     const lowercase = /[a-z]/
     const nonAlphanumeric = /[^0-9A-Za-z]/
     
-    async function handleUserSubmit(e: React.FormEvent){
+    async function handleUserSubmit(e: SubmitEvent<HTMLFormElement>){
         e.preventDefault();
         setUsernameMsg(null);
 

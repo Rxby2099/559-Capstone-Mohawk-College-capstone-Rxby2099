@@ -1,12 +1,12 @@
 import './profile-pic-form.css'
 
-import { useState } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { useAuth } from '@/context/AuthContext'
 import supabase from '@/lib/supabase-frontend'
 
 export const AVATARS = [
     'trunks',
-    'gokussj3',
+    'ssj3',
     'piccolo',
     'vegito',
     'supervegito',
@@ -20,8 +20,11 @@ export const AVATARS = [
     'gogeta4',
     'gogetablue',
     'vegetaevo',
-    'gokublackrose',
+    'rose',
     'zamasu',
+    'gokuui',
+    'jiren',
+    'brolydbs',
 ];
 
 type ChangePicProps = {
@@ -37,11 +40,37 @@ export default function ChangePic({ currentPic, onClose, onUpdate}: ChangePicPro
     const [selectedPic, setSelectedPic] = useState(currentPic);
     const [picMsg, setPicMsg] = useState<Msg>(null);
 
+    async function handlePicSubmit(e: SubmitEvent<HTMLFormElement>){
+        e.preventDefault();
+        setPicMsg(null);
+        
+        if(!user) return;
+
+        if(!AVATARS.includes(selectedPic)){
+            setPicMsg({type: 'error', text: 'Please select an image from the list!'});
+            return;
+        }
+
+        const { error } = await supabase
+            .from('users')
+            .update({profile_pic: selectedPic})
+            .eq('id', user.id);
+
+        if(error){
+            console.error('Error updating profile picture: ');
+            setPicMsg({type: 'error', text: 'Failed to udpate picture, please try again!'});
+            return;
+        }
+
+        setPicMsg({type: 'success', text: 'Picture successfully updated!'});
+        onUpdate();
+    }
+
     return(
         <div className="modalOverlay">
             <div className="modalBox">
                 <h1 className="modalTitle">Change Picture</h1>
-                <form>
+                <form onSubmit={handlePicSubmit}>
                     <div className="avatarGrid">
                         {AVATARS.map(pic => (
                             <button 
@@ -68,7 +97,7 @@ export default function ChangePic({ currentPic, onClose, onUpdate}: ChangePicPro
                         <button className="slantButton" type="submit"><span>Confirm</span></button>
                     </div>
                 </form>
-                
+
                 <div className="modalButtons">
                     <button type="button" className="slantButton white" onClick={onClose} id="cancelButton"><span>Close</span></button>
                 </div>

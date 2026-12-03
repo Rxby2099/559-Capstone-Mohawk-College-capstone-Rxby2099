@@ -8,10 +8,10 @@ import TeamCard from '../../components/TeamCard/team-card'
 import supabase from '@/lib/supabase-frontend'
 import { useNavigate } from 'react-router-dom'
 import { fetchTeamsAndCharacters, type Team } from '@/lib/teams'
-import gokuPic from '../../assets/HiImGoku.jpg'
 import { useEffect, useState } from 'react'
 import { useAuth } from '@/context/AuthContext'
 import EditProfile from '@/components/forms/edit-profile-form/edit-profile-form'
+import ChangePic from '@/components/forms/profile-pic-form/profile-pic-form'
 
 export default function ProfilePage() {
 
@@ -19,6 +19,7 @@ export default function ProfilePage() {
         username: string;
         email: string;
         created_at: string;
+        profile_pic: string;
     }
 
     const navigate = useNavigate();
@@ -30,6 +31,7 @@ export default function ProfilePage() {
     const editingTeam = teams.find(t => t.id === editingTeamId);
     const [deletingTeamId, setDeletingTeamId] = useState<string | null>(null)
     const deletingTeam = teams.find(t => t.id === deletingTeamId);
+    const [showChangePic, setShowChangePic] = useState(false);
 
     /**
      * Queries the database to retrieve the users username, email and created_at time
@@ -42,7 +44,7 @@ export default function ProfilePage() {
 
         const { data, error} = await supabase
             .from('users')
-            .select('username, email, created_at')
+            .select('username, email, created_at, profile_pic')
             .eq('id', user.id)
             .single();
 
@@ -93,9 +95,16 @@ export default function ProfilePage() {
                         <div className="playerCard">
                             <div className='profilePicSection'>
                                 <div className="profilePicCircle">
-                                    <img src = {gokuPic} alt="profile" />
+                                    <img src = {`/avatars/${profile?.profile_pic ?? 'nameku'}.png`} alt="profile picture" />
                                 </div>
-                                <a href="#" className="changePicLink">Change Picture</a>
+                                <button type = 'button' className = "changePicLink" onClick={() => setShowChangePic(true)}>Change Picture</button>
+                                {showChangePic && (
+                                    <ChangePic
+                                        currentPic={profile?.profile_pic ?? 'nameku'}
+                                        onClose={() => setShowChangePic(false)}
+                                        onUpdate={fetchProfile} 
+                                    />
+                                )}                           
                             </div>
                             <div className='informationSection'>
                                 <h2>Username: </h2>
