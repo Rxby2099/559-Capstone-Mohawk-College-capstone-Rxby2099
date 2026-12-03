@@ -225,5 +225,36 @@ describe("Login Page Testing", () => {
                 password: "Password_123"
             });
         });
+
+        test("UT-3: registering with a taken username is rejected", async () => {
+            (globalThis.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+                ok: false,
+                json: async () => ({ message: "Username taken" })
+            });
+        
+            render(<MemoryRouter><LoginPage/></MemoryRouter>);
+        
+            await userEvent.click(screen.getByRole("tab", { name: "Sign Up" }));
+            await userEvent.type(screen.getByLabelText("Email:"), "email@email.com");
+            await userEvent.type(screen.getByLabelText("Username:"), "TakenName");
+            await userEvent.type(screen.getByLabelText("Password:"), "Password_123");
+            await userEvent.type(screen.getByLabelText("Re-Enter Password:"), "Password_123");
+            await userEvent.click(screen.getByTitle("subBtn"));
+        
+            expect(await screen.findByText("Username is already taken!")).toBeInTheDocument();
+        });
+
+        test("FFT-2: registering without an email shows an error", async () => {
+            render(<MemoryRouter><LoginPage/></MemoryRouter>);
+        
+            await userEvent.click(screen.getByRole("tab", { name: "Sign Up" }));
+            await userEvent.type(screen.getByLabelText("Username:"), "User123");
+            await userEvent.type(screen.getByLabelText("Password:"), "Password_123");
+            await userEvent.type(screen.getByLabelText("Re-Enter Password:"), "Password_123");
+            await userEvent.click(screen.getByTitle("subBtn"));
+        
+            expect(screen.getByTitle("emailError").textContent).toEqual("Email is required!");
+            expect(globalThis.fetch).not.toHaveBeenCalled();
+        });
     });
 });

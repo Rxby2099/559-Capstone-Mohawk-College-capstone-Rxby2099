@@ -55,6 +55,12 @@ export default function RegistrationForm() {
         setMissingFields('');
         let error = false;
 
+        // Email checking logic
+        if(!registrationData.email.trim()){
+            setEmailToken('Email is required!');
+            error = true;
+        }
+
         // Password checking logic
         if(!digit.test(registrationData.password) ||
             !uppercase.test(registrationData.password) || 
