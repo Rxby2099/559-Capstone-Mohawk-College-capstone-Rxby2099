@@ -119,6 +119,15 @@ export default function CardsPage() {
         }
     }, [page, search, sort, classes, types, category]);
 
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setSearch(searchInput.trim())
+            setPage(1)
+        }, 300)
+    
+        return () => clearTimeout(timer)
+    }, [searchInput])
+
     /**
      * Sets the page one page back
      */

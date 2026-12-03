@@ -115,6 +115,14 @@ export default function EditTeam({ team, onClose, onChanged }: EditTeamProps){
         await onChanged();
     }
 
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setSearch(searchInput.trim())
+        }, 300)
+    
+        return () => clearTimeout(timer)
+    }, [searchInput])
+
     return(
         <div className="modalOverlay">
             <div className="editTeamForm modalBox" role="dialog" aria-modal="true">
