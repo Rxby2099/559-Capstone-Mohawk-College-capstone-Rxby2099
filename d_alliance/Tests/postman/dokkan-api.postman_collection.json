@@ -57,6 +57,29 @@
         }
       },
       {
+        "name": "APIT-3 Pagination navigation",
+        "event": [
+          {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+            "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+            "const json = pm.response.json();",
+            "pm.test('Page 2 returned', () => pm.expect(json.page).to.eql(2));",
+            "pm.test('Returns characters', () => pm.expect(json.data.length).to.be.above(0));",
+            "pm.test('Different cards from page 1', () => pm.expect(String(json.data[0].id)).to.not.eql(String(pm.collectionVariables.get('characterId'))));"
+            ]
+          }
+          }
+        ],
+        "request": {
+          "method": "GET",
+          "header": [],
+          "url": "{{baseUrl}}/api/cards?page=2"
+        }
+      },
+      {
         "name": "APIT-4 Search characters by name",
         "event": [
           {
@@ -177,6 +200,56 @@
           "header": [],
           "url": "{{baseUrl}}/api/character/{{characterId}}"
         }
-      }
+      },
+      {
+        "name": "APIT-18 Extract character data from database",
+        "event": [
+         {
+          "listen": "test",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+            "const json = pm.response.json();",
+            "pm.test('Stats pulled correctly', () => {",
+            "  pm.expect(json.stats.fiftyFive.hp).to.be.above(0);",
+            "  pm.expect(json.stats.rainbow.atk).to.be.above(0);",
+            "});",
+            "pm.test('Skills pulled correctly', () => {",
+            "  pm.expect(json.leaderSkill).to.be.a('string').and.not.empty;",
+            "  pm.expect(json.supers.length).to.be.above(0);",
+            "});"
+           ]
+          }
+         }
+        ],
+        "request": {
+         "method": "GET",
+         "header": [],
+         "url": "{{baseUrl}}/api/character/{{characterId}}"
+        }
+       },
+       {
+        "name": "APIT-19 Database connection validation",
+        "event": [
+         {
+          "listen": "test",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+            "const json = pm.response.json();",
+            "pm.test('Database returned a card count', () => pm.expect(json.total).to.be.above(0));",
+            "pm.test('Page count calculated', () => pm.expect(json.totalPages).to.be.at.least(1));"
+           ]
+          }
+         }
+        ],
+        "request": {
+         "method": "GET",
+         "header": [],
+         "url": "{{baseUrl}}/api/cards"
+        }
+       }
     ]
   }

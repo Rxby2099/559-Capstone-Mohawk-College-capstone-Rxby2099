@@ -13,6 +13,13 @@ vi.mock('@/lib/supabase-frontend', () => ({
     }
 }));
 
+const { mockNavigate } = vi.hoisted(() => ({ mockNavigate: vi.fn() }));
+
+vi.mock('react-router-dom', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router-dom')>()),
+    useNavigate: () => mockNavigate
+}));
+
 /**
  * Tests for the login page, tests if values such as email and password are present on the forms,
  * tests entering valid and invalid credentials in the password, and tests a user properly registering and logging in.
@@ -224,6 +231,7 @@ describe("Login Page Testing", () => {
                 email: "email@email.com",
                 password: "Password_123"
             });
+            expect(mockNavigate).toHaveBeenCalledWith("/dashboard");
         });
 
         test("UT-3: registering with a taken username is rejected", async () => {
