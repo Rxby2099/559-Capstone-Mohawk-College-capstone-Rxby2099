@@ -69,7 +69,7 @@ describe("Login Page Testing", () => {
 
         
 
-        test("Testing a password that is meant to fail", async () => {
+        test("UT-2: Testing a password that is meant to fail", async () => {
             render(<MemoryRouter><LoginPage/></MemoryRouter>);
 
             await userEvent.click(
@@ -91,7 +91,7 @@ describe("Login Page Testing", () => {
 
 
 
-        test("Testing a password that is valid", async () => {
+        test("UT-1: Testing a password that is valid", async () => {
             render(<MemoryRouter><LoginPage/></MemoryRouter>);
 
             await userEvent.click(
@@ -164,7 +164,7 @@ describe("Login Page Testing", () => {
     // Tests for the Login Page functions itself, both mocking a registration and login.
     describe("Mock user Registration and Login", () => {
 
-        test("Mock a successful user registration", async () => {
+        test("FFT-1: Mock a successful user registration", async () => {
             (globalThis.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
                 ok: true,
                 json: async () => ({
@@ -203,7 +203,7 @@ describe("Login Page Testing", () => {
 
 
         
-        test("Mock a sucessful user sign in", async () => {
+        test("FFT-3: Mock a sucessful user sign in", async () => {
             (supabase.auth.signInWithPassword as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
                 data: {
                     user: {

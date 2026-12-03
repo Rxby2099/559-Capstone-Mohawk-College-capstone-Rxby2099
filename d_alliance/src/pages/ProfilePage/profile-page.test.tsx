@@ -23,6 +23,13 @@ vi.mock('@/lib/teams', () => ({
     fetchTeamsAndCharacters: vi.fn().mockResolvedValue([])
 }));
 
+const { mockNavigate } = vi.hoisted(() => ({ mockNavigate: vi.fn() }));
+
+vi.mock('react-router-dom', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router-dom')>()),
+    useNavigate: () => mockNavigate
+}));
+
 // Fake user that the mocked supabase returns and updates
 let profile = { username: "OldName", email: "email@email.com", created_at: "2026-01-15T00:00:00Z", profile_pic: "nameku" };
 
@@ -50,7 +57,17 @@ describe("Profile Page Testing", () => {
         }));
     });
 
-    test("Testing if account details are displayed", async () => {
+    test("FFT-4: logging out ends the session and goes to the login page", async () => {
+        render(<MemoryRouter><ProfilePage/></MemoryRouter>);
+        await screen.findByText("OldName");
+    
+        await userEvent.click(screen.getByRole("button", { name: "Log Out" }));
+    
+        expect(supabase.auth.signOut).toHaveBeenCalled();
+        expect(mockNavigate).toHaveBeenCalledWith("/login");
+    });
+
+    test("FFT-5: Testing if account details are displayed", async () => {
         render(<MemoryRouter><ProfilePage/></MemoryRouter>);
 
         expect(await screen.findByText("OldName")).toBeInTheDocument();
@@ -59,7 +76,7 @@ describe("Profile Page Testing", () => {
     });
 
 
-    test("Testing if account details updated successfully", async () => {
+    test("FFT-6 Testing if account details updated successfully", async () => {
         render(<MemoryRouter><ProfilePage/></MemoryRouter>);
         await screen.findByText("OldName");
 
