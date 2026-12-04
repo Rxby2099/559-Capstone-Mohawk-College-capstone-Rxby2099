@@ -94,11 +94,11 @@ export default function AdminPage(){
                     <tbody>
                     {users.map(user => (
                         <tr key = {user.id} className="userItem">
-                            <td>{user.username}</td>
-                            <td>{user.email}</td>
-                            <td><span className={`roleTag role${user.role.toUpperCase()}`}>{user.role}</span></td>
-                            <td>{new Date(user.created_at).toLocaleDateString()}</td>
-                            <td><button type='button' aria-label = 'Delete user' onClick={() => setDeletingUserId(user.id)}><Trash2 size={16} /></button></td>
+                            <td data-label="Username">{user.username}</td>
+                            <td data-label="Email">{user.email}</td>
+                            <td data-label="Role"><span className={`roleTag role${user.role.toUpperCase()}`}>{user.role}</span></td>
+                            <td data-label="Created">{new Date(user.created_at).toLocaleDateString()}</td>
+                            <td data-label="Delete"><button type='button' aria-label = 'Delete user' onClick={() => setDeletingUserId(user.id)}><Trash2 size={16} /></button></td>
                         </tr>
                     ))}
                     </tbody>
