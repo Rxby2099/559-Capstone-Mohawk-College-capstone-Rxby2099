@@ -73,7 +73,8 @@
                 "pm.test('Status is 200', () => pm.response.to.have.status(200));",
                 "const json = pm.response.json();",
                 "pm.test('Is an admin', () => pm.expect(json.user.app_metadata.role).to.eql('admin'));",
-                "pm.collectionVariables.set('adminToken', json.access_token);"
+                "pm.collectionVariables.set('adminToken', json.access_token);",
+                "pm.collectionVariables.set('adminId', json.user.id);"
               ]
             }
           }
@@ -641,6 +642,31 @@
             }
           ],
           "url": "{{supabaseUrl}}/rest/v1/teams?id=eq.{{teamId}}"
+        }
+      },
+      {
+        "name": "APIT-23 Admin cannot delete their own account",
+        "event": [
+         {
+          "listen": "test",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+            "pm.test('Self-delete message', () => pm.expect(pm.response.json().message).to.eql(\"You can't delete your own account\"));"
+           ]
+          }
+         }
+        ],
+        "request": {
+         "method": "DELETE",
+         "header": [
+          {
+           "key": "Authorization",
+           "value": "Bearer {{adminToken}}"
+          }
+         ],
+         "url": "{{backendUrl}}/api/users/{{adminId}}"
         }
       }
     ]

@@ -228,8 +228,8 @@
          "header": [],
          "url": "{{baseUrl}}/api/character/{{characterId}}"
         }
-       },
-       {
+      },
+      {
         "name": "APIT-19 Database connection validation",
         "event": [
          {
@@ -250,6 +250,89 @@
          "header": [],
          "url": "{{baseUrl}}/api/cards"
         }
-       }
+      },
+      {
+        "name": "APIT-20 Sort cards oldest to newest",
+        "event": [
+         {
+          "listen": "test",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+            "const json = pm.response.json();",
+            "pm.test('Returns characters', () => pm.expect(json.data.length).to.be.above(0));",
+            "",
+            "const oldestId = json.data[0].id;",
+            "const newestId = pm.collectionVariables.get('characterId');",
+            "pm.test('First card is different from the newest sort', () => pm.expect(String(oldestId)).to.not.eql(String(newestId)));",
+            "",
+            "// look up both cards' release dates and compare them",
+            "const base = pm.variables.get('baseUrl');",
+            "const toTime = (s) => new Date(String(s).replace(' ', 'T')).getTime();",
+            "pm.sendRequest(`${base}/api/character/${oldestId}`, (err1, oldestRes) => {",
+            "    pm.sendRequest(`${base}/api/character/${newestId}`, (err2, newestRes) => {",
+            "        pm.test('Oldest card was released before the newest card', () => {",
+            "            pm.expect(toTime(oldestRes.json().openAt)).to.be.below(toTime(newestRes.json().openAt));",
+            "        });",
+            "    });",
+            "});"
+           ]
+          }
+         }
+        ],
+        "request": {
+         "method": "GET",
+         "header": [],
+         "url": "{{baseUrl}}/api/cards?sort=oldest"
+        }
+      },
+      {
+        "name": "APIT-21 Search returns matching characters",
+        "event": [
+         {
+          "listen": "test",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+            "const json = pm.response.json();",
+            "pm.test('Returns characters', () => pm.expect(json.data.length).to.be.above(0));",
+            "pm.test('Every result matches the search', () => {",
+            "    json.data.forEach(card => {",
+            "        const text = `${card.name} ${card.title}`.toLowerCase();",
+            "        pm.expect(text).to.include('goku');",
+            "    });",
+            "});"
+           ]
+          }
+         }
+        ],
+        "request": {
+         "method": "GET",
+         "header": [],
+         "url": "{{baseUrl}}/api/cards?search=goku"
+        }
+      },
+      {
+        "name": "APIT-22 Character that does not exist",
+        "event": [
+         {
+          "listen": "test",
+          "script": {
+           "type": "text/javascript",
+           "exec": [
+            "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+            "pm.test('Not found message', () => pm.expect(pm.response.json().error).to.eql('Character not found'));"
+           ]
+          }
+         }
+        ],
+        "request": {
+         "method": "GET",
+         "header": [],
+         "url": "{{baseUrl}}/api/character/999999999"
+        }
+      }
     ]
   }
