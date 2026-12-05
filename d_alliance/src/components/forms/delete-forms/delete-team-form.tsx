@@ -29,6 +29,7 @@ export default function DeleteTeam({ team, onClose, onChanged }: DeleteTeamProps
         if(deleteError){
             console.error('Error deleting team: ', deleteError);
             setError('Could not delete that team, please try again!')
+            return;
         }
 
         await onChanged();
