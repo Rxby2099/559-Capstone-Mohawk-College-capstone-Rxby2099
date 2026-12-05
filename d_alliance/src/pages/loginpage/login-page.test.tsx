@@ -234,6 +234,22 @@ describe("Login Page Testing", () => {
             expect(mockNavigate).toHaveBeenCalledWith("/dashboard");
         });
 
+        test("FFT-14: signing in with the wrong password shows an error", async () => {
+            (supabase.auth.signInWithPassword as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+                data: { user: null, session: null },
+                error: { message: "Invalid login credentials" }
+            });
+        
+            render(<MemoryRouter><LoginPage/></MemoryRouter>);
+        
+            await userEvent.type(screen.getByLabelText("Email:"), "email@email.com");
+            await userEvent.type(screen.getByLabelText("Password:"), "WrongPass_1");
+            await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+        
+            expect(await screen.findByText("Incorrect email or password, please try again!")).toBeInTheDocument();
+            expect(mockNavigate).not.toHaveBeenCalled();
+        });
+
         test("UT-3: registering with a taken username is rejected", async () => {
             (globalThis.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
                 ok: false,
