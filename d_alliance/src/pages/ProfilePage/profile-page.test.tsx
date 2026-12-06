@@ -1,8 +1,9 @@
 import ProfilePage from "./profile-page";
-import {render, screen} from '@testing-library/react';
+import {render, screen, waitFor} from '@testing-library/react';
 import {userEvent} from '@testing-library/user-event';
 import supabase from "@/lib/supabase-frontend";
 import { MemoryRouter } from "react-router-dom";
+import { fetchTeamsAndCharacters } from "@/lib/teams";
 
 
 vi.mock('@/lib/supabase-frontend', () => ({
@@ -15,8 +16,10 @@ vi.mock('@/lib/supabase-frontend', () => ({
     }
 }));
 
+const { mockUser } = vi.hoisted(() => ({ mockUser: { id: 'user-1' } }));
+
 vi.mock('@/context/AuthContext', () => ({
-    useAuth: () => ({ user: { id: 'user-1' } })
+    useAuth: () => ({ user: mockUser })
 }));
 
 vi.mock('@/lib/teams', () => ({
@@ -31,7 +34,18 @@ vi.mock('react-router-dom', async (importOriginal) => ({
 }));
 
 // Fake user that the mocked supabase returns and updates
-let profile = { username: "OldName", email: "email@email.com", created_at: "2026-01-15T00:00:00Z", profile_pic: "nameku" };
+let profile = { username: "OldName", 
+    email: "email@email.com", 
+    created_at: "2026-01-15T00:00:00Z", 
+    profile_pic: "nameku" 
+};
+
+// fake saved team with Goku in the first slot
+const team = {
+    id: "team-1",
+    name: "Test Team",
+    members: [{ id: 1, name: "Goku", title: "Saiyan Raised on Earth" }, null, null, null, null, null]
+};
 
 /**
  * Tests for the profile page: FFT-5 checks the account details are displayed,
@@ -86,4 +100,55 @@ describe("Profile Page Testing", () => {
 
         expect(await screen.findByText("NewName")).toBeInTheDocument();
     });
+
+    test("FFT-15.1: the profile picture is displayed", async () => {
+        render(<MemoryRouter><ProfilePage/></MemoryRouter>);
+        await screen.findByText("OldName");
+
+        expect(screen.getByAltText("profile picture")).toHaveAttribute("src", "/avatars/nameku.png");
+    });
+    
+    test("FFT-15.2: the profile picture updates successfully", async () => {
+        render(<MemoryRouter><ProfilePage/></MemoryRouter>);
+        await screen.findByText("OldName");
+    
+        await userEvent.click(screen.getByRole("button", { name: "Change Picture" }));
+        await userEvent.click(screen.getByRole("button", { name: "piccolo" }));
+        await userEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    
+        expect(await screen.findByText("Picture successfully updated!")).toBeInTheDocument();
+        await waitFor(() =>
+            expect(screen.getByAltText("profile picture")).toHaveAttribute("src", "/avatars/piccolo.png")
+        );
+    });
+
+    test("FFT-20: saved teams are displayed on the profile", async () => {
+        (fetchTeamsAndCharacters as ReturnType<typeof vi.fn>).mockResolvedValueOnce([team]);
+        render(<MemoryRouter><ProfilePage/></MemoryRouter>);
+    
+        expect(await screen.findByText("Test Team")).toBeInTheDocument();
+        expect(screen.getByText("Goku")).toBeInTheDocument();
+    });
+    
+    test("FFT-21: clicking edit opens the edit team popup", async () => {
+        (fetchTeamsAndCharacters as ReturnType<typeof vi.fn>).mockResolvedValueOnce([team]);
+        render(<MemoryRouter><ProfilePage/></MemoryRouter>);
+        await screen.findByText("Test Team");
+    
+        await userEvent.click(screen.getByRole("button", { name: "Edit team" }));
+    
+        expect(await screen.findByRole("heading", { level: 1, name: "Test Team" })).toBeInTheDocument();
+    });
+    
+    test("FFT-22: clicking delete opens the delete team popup", async () => {
+        (fetchTeamsAndCharacters as ReturnType<typeof vi.fn>).mockResolvedValueOnce([team]);
+        render(<MemoryRouter><ProfilePage/></MemoryRouter>);
+        await screen.findByText("Test Team");
+    
+        await userEvent.click(screen.getByRole("button", { name: "Delete team" }));
+    
+        expect(await screen.findByRole("heading", { name: "Delete Team?" })).toBeInTheDocument();
+    });
+
+    
 });

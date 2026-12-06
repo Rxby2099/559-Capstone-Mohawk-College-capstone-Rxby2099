@@ -70,7 +70,7 @@ describe("Edit Team Testing", () => {
         expect(onChanged).toHaveBeenCalled();
     });
 
-    test("UT-9: picking a character writes the right team, slot and card", async () => {
+    test("UT-9.1: picking a character writes the right team, slot and card", async () => {
         renderEditTeam();
 
         await userEvent.click(screen.getAllByRole("button", { name: "Empty Slot" })[0]);
@@ -83,7 +83,7 @@ describe("Edit Team Testing", () => {
         );
     });
 
-    test("UT-9: a card already on the team cannot be added to another slot", async () => {
+    test("UT-9.2: a card already on the team cannot be added to another slot", async () => {
         renderEditTeam();
 
         await userEvent.click(screen.getAllByRole("button", { name: "Empty Slot" })[0]);
@@ -96,7 +96,7 @@ describe("Edit Team Testing", () => {
         expect(upsertMock).not.toHaveBeenCalled();
     });
 
-    test("UT-9: removing a character deletes only the selected slot", async () => {
+    test("UT-9.3: removing a character deletes only the selected slot", async () => {
         renderEditTeam();
 
         // slot 0 (Goku) is selected by default

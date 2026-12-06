@@ -29,7 +29,7 @@ function mockTeam(slots: number[]) {
  * Tests for team data: UT-4 checks a team can never hold more than 6 characters
  */
 describe("Team size testing", () => {
-    test("UT-4: a team always has exactly 6 slots", async () => {
+    test("UT-4.1: a team always has exactly 6 slots", async () => {
         mockTeam([0, 1]);
 
         const teams = await fetchTeamsAndCharacters();
@@ -37,7 +37,7 @@ describe("Team size testing", () => {
         expect(teams[0].members).toHaveLength(6);
     });
 
-    test("UT-4: a 7th character is rejected", async () => {
+    test("UT-4.2: a 7th character is rejected", async () => {
         mockTeam([0, 1, 2, 3, 4, 5, 6]);
 
         const teams = await fetchTeamsAndCharacters();

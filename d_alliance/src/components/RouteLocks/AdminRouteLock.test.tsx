@@ -28,14 +28,14 @@ function visitAdminPage(auth: { session: object | null; loading: boolean; isAdmi
  * Tests for admin only access: SET-4 checks a non admin cannot open the admin page
  */
 describe("Admin Route Lock Testing", () => {
-    test("SET-4: non-admin user is sent to the dashboard", () => {
+    test("SET-4.1: non-admin user is sent to the dashboard", () => {
         visitAdminPage({ session: { user: { id: 'user-1' } }, loading: false, isAdmin: false });
 
         expect(screen.getByText("Dashboard Page")).toBeInTheDocument();
         expect(screen.queryByText("Admin Page")).not.toBeInTheDocument();
     });
 
-    test("SET-4: logged out user is sent to the login page", () => {
+    test("SET-4.2: logged out user is sent to the login page", () => {
         visitAdminPage({ session: null, loading: false, isAdmin: false });
 
         expect(screen.getByText("Login Page")).toBeInTheDocument();

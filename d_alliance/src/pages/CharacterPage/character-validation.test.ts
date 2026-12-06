@@ -1,37 +1,47 @@
-const MAX_PASSIVE_LEN = 2000;
+import { EMPTY_FORM, validateCharacterForm } from "@/lib/character-form";
+
+// a form that passes every check, each test changes one thing to break it
+const validForm = {
+    ...EMPTY_FORM,
+    name: "Goku",
+    title: "Saiyan Raised on Earth",
+    leaderSkill: "Raises ATK and DEF",
+    hp55: "10000", atk55: "10000", def55: "5000",
+    hpRainbow: "12000", atkRainbow: "12000", defRainbow: "6000",
+    superName: "Kamehameha",
+    superDescription: "Causes huge damage to the enemy"
+};
 
 /**
- * validates whether all stats are positive and throws and error if the character stat is negative
- * @param stats - a dictionary of stat names and values
- */
-function validateStats(stats: Record<string, number>){
-    for(const [stat, value] of Object.entries(stats)){
-        if(value < 0){
-            throw new Error(`${stat} cannot be negative`);
-        }
-    }
-}
-
-/**
- * validates whether a passive skill is too long or not and throws an error if its above 2000 chars.
- * @param passive - a passive skill description for a character
- */
-function validatePassive(passive: string){
-    if (passive.length > MAX_PASSIVE_LEN){
-        throw new Error(`Passive is too long (max ${MAX_PASSIVE_LEN} characters)`);
-    }
-}
-
-/**
- * Tests for the Character page: UT-7, testing if negative stats for a character get rejected,
- * UT-8, testing passive description length
+ * Tests for the character form validation: UT-7 negative stats, UT-8 description length,
+ * UT-14 to UT-17 the other required field rules
  */
 describe("Character validation testing", () => {
-    test("testing negative character stats are rejected", () => {
-        expect(() => validateStats({attack: -5})).toThrow("attack cannot be negative");
-    })
+    test("UT-7: a negative stat is rejected", () => {
+        expect(validateCharacterForm({ ...validForm, atk55: "-5" }))
+            .toBe("Stats must be whole numbers with up to 7 digits");
+    });
 
-    test("testing oversized passive length to be rejcted", () => {
-        expect(() => validatePassive("a".repeat(2100))).toThrow("Passive is too long (max 2000 characters)");
-    })
-})
+    test("UT-8: a description over 2000 characters is rejected", () => {
+        expect(validateCharacterForm({ ...validForm, passiveName: "Pride", passiveDescription: "a".repeat(2100) }))
+            .toBe("Descriptions must be 2000 characters or less");
+    });
+
+    test("UT-14: a character without a name is rejected", () => {
+        expect(validateCharacterForm({ ...validForm, name: "" })).toBe("Name is required");
+    });
+
+    test("UT-15: an 18 Ki super without a name is rejected", () => {
+        expect(validateCharacterForm({ ...validForm, hasUltra: true, ultraName: "", ultraDescription: "Big attack" }))
+            .toBe("The 18 Ki super attack needs a name and a description");
+    });
+
+    test("UT-16: a passive name without a description is rejected", () => {
+        expect(validateCharacterForm({ ...validForm, passiveName: "Pride", passiveDescription: "" }))
+            .toBe("The passive needs both a name and a description, or leave both empty");
+    });
+
+    test("UT-17: a fully valid character passes", () => {
+        expect(validateCharacterForm(validForm)).toBe("");
+    });
+});
