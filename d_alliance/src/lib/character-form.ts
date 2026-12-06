@@ -89,6 +89,12 @@ export function validateCharacterForm(form: CharacterFormValues): string{
         return 'The passive needs both a name and a description, or leave both empty';
     }
 
+    // Description length limit
+    const descriptions = [form.superDescription, form.ultraDescription, form.passiveDescription];
+    if (descriptions.some(d => d.length > 2000)) {
+        return 'Descriptions must be 2000 characters or less';
+    }
+
     return '';
 }
 
