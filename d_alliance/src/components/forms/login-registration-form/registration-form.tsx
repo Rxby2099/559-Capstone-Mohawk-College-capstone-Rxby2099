@@ -200,7 +200,7 @@ export default function RegistrationForm() {
                                 name = "password2" 
                                 minLength={8}
                                 maxLength={64}
-                                autoComplete = "Re-Enter Password" 
+                                autoComplete = "new-password" 
                                 placeholder="new-password"
                                 value={password2}
                                 onChange={(e) => setPassword2(e.target.value)}
