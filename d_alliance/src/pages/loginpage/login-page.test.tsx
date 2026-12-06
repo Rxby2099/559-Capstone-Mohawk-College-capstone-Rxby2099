@@ -51,7 +51,19 @@ describe("Login Page Testing", () => {
                     name: "Login"
                 })
             );
-        })
+        });
+
+        test("FFT-28: the show password button reveals and hides the login password", async () => {
+            render(<MemoryRouter><LoginPage/></MemoryRouter>);
+            const password = screen.getByLabelText("Password:");
+            expect(password).toHaveAttribute("type", "password");
+        
+            await userEvent.click(screen.getByRole("button", { name: "Show password" }));
+            expect(password).toHaveAttribute("type", "text");
+        
+            await userEvent.click(screen.getByRole("button", { name: "Hide password" }));
+            expect(password).toHaveAttribute("type", "password");
+        });
     })
 
 
@@ -163,7 +175,19 @@ describe("Login Page Testing", () => {
             await button.click();
 
             expect(screen.getByTitle("errorMsgPass2").textContent).toEqual("");
-        })
+        });
+
+        test("FFT-28: the show password buttons reveal both sign up passwords", async () => {
+            render(<MemoryRouter><LoginPage/></MemoryRouter>);
+            await userEvent.click(screen.getByRole("tab", { name: "Sign Up" }));
+        
+            for (const button of screen.getAllByRole("button", { name: "Show password" })) {
+                await userEvent.click(button);
+            }
+        
+            expect(screen.getByLabelText("Password:")).toHaveAttribute("type", "text");
+            expect(screen.getByLabelText("Re-Enter Password:")).toHaveAttribute("type", "text");
+        });
     })
 
 

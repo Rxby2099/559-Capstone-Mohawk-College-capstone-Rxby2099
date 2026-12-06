@@ -67,4 +67,18 @@ describe("Character Page Testing", () => {
         expect(screen.getByRole("heading", { name: "Passive Skill" })).toBeInTheDocument();
         expect(screen.getByRole("heading", { name: "Warrior's Pride" })).toBeInTheDocument();
     });
+
+    test("FFT-27: a character that doesn't exist shows an error", async () => {
+        (globalThis.fetch as ReturnType<typeof vi.fn>).mockResolvedValue({ ok: false, status: 404 });
+    
+        render(
+            <MemoryRouter initialEntries={["/characters/999999999"]}>
+                <Routes>
+                    <Route path="/characters/:id" element={<CharacterPage/>} />
+                </Routes>
+            </MemoryRouter>
+        );
+    
+        expect(await screen.findByRole("alert")).toHaveTextContent("Character not found");
+    });
 });

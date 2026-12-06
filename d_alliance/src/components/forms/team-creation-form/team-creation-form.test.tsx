@@ -58,4 +58,24 @@ describe("Create Team Testing", () => {
         await waitFor(() => expect(onCreated).toHaveBeenCalled());
         expect(onClose).toHaveBeenCalled();
     });
+
+    test("UT-23: a team with no name is rejected", async () => {
+        renderCreateTeam();
+    
+        await userEvent.click(screen.getByRole("button", { name: "Create" }));
+    
+        expect(await screen.findByText("Team must have a name")).toBeInTheDocument();
+        expect(insertMock).not.toHaveBeenCalled();
+    });
+    
+    test("UT-24: an error shows when saving the team fails", async () => {
+        insertMock.mockResolvedValueOnce({ error: { message: "Insert failed" } });
+        renderCreateTeam();
+    
+        await userEvent.type(screen.getByLabelText("Team Name:"), "My Team");
+        await userEvent.click(screen.getByRole("button", { name: "Create" }));
+    
+        expect(await screen.findByText("Could not create the team, please try again")).toBeInTheDocument();
+        expect(onClose).not.toHaveBeenCalled();
+    });
 });
