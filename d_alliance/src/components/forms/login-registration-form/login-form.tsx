@@ -58,7 +58,7 @@ export default function LoginForm() {
                         id = "email" 
                         name = "email" 
                         maxLength={254}
-                        autoComplete = "Enter Email" 
+                        autoComplete = "email" 
                         placeholder="Enter Email" 
                         spellCheck = "false"
                         value = {loginData.email}
@@ -73,12 +73,12 @@ export default function LoginForm() {
                             type={showPassword ? "text" : "password"}
                             id = "password" 
                             name = "password" 
-                            autoComplete = "Enter password" 
+                            autoComplete = "current-password" 
                             placeholder="Enter Password"
                             value = {loginData.password}
                             onChange={(e) => setLoginData({...loginData, password: e.target.value})}
                         />
-                        <button id = "passwordToggle" type="button" onClick={() => setShowPassword(!showPassword)}>
+                        <button id = "passwordToggle" type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}>
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
                     </div>

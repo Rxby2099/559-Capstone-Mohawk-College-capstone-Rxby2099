@@ -132,7 +132,7 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
                                 name = "username" 
                                 minLength={3}
                                 maxLength={20}
-                                autoComplete = "Enter Username" 
+                                autoComplete = "username" 
                                 placeholder="Enter Username" 
                                 spellCheck = "false" 
                                 value={newUsername}
@@ -162,12 +162,12 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
                                         name = "oldPassword" 
                                         minLength={8}
                                         maxLength={64}
-                                        autoComplete = "Enter Old Password" 
+                                        autoComplete = "current-password" 
                                         placeholder="Enter Old Password"  
                                         value={oldPass}   
                                         onChange={(e) => setOldPass(e.target.value)}         
                                     />
-                                    <button id = "passwordToggle" type="button" onClick={() => setShowOldPassword(!showOldPassword)}>
+                                    <button id = "passwordToggle" type="button" aria-label={showOldPassword ? "Hide password" : "Show password"} onClick={() => setShowOldPassword(!showOldPassword)}>
                                         {showOldPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                     </button>
                                 </div>
@@ -181,12 +181,12 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
                                         name = "password1" 
                                         minLength={8}
                                         maxLength={64}
-                                        autoComplete = "Enter Password" 
+                                        autoComplete = "new-assword" 
                                         placeholder="Enter Password"  
                                         value={newPass1}   
                                         onChange={(e) => setNewPass1(e.target.value)}         
                                     />
-                                    <button id = "passwordToggle" type="button" onClick={() => setShowPassword(!showPassword)}>
+                                    <button id = "passwordToggle" type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}>
                                         {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                     </button>
                                 </div>
@@ -201,12 +201,12 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
                                         name = "password2" 
                                         minLength={8}
                                         maxLength={64}
-                                        autoComplete = "Re-Enter Password" 
+                                        autoComplete = "new-password" 
                                         placeholder="Re-Enter Password"
                                         value={newPass2}
                                         onChange={(e) => setNewPass2(e.target.value)}
                                     />
-                                    <button id = "passwordToggle" type="button" onClick={() => setShowPassword2(!showPassword2)}>
+                                    <button id = "passwordToggle" type="button" aria-label={showPassword2 ? "Hide password" : "Show password"} onClick={() => setShowPassword2(!showPassword2)}>
                                         {showPassword2 ? <EyeOff size={18} /> : <Eye size={18} />}
                                     </button>
                                 </div>
