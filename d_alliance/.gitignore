@@ -22,6 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+coverage/
 
 # environment vars
 .env
@@ -29,3 +30,5 @@ dist-ssr
 
 # game db
 backend/*.db
+
+

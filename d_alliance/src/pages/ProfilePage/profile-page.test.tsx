@@ -76,7 +76,7 @@ describe("Profile Page Testing", () => {
     });
 
 
-    test("FFT-6 Testing if account details updated successfully", async () => {
+    test("FFT-6: Testing if account details updated successfully", async () => {
         render(<MemoryRouter><ProfilePage/></MemoryRouter>);
         await screen.findByText("OldName");
 
