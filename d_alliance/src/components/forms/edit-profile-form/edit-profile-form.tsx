@@ -181,7 +181,7 @@ export default function EditProfile({ onClose, onUpdate }: EditProfileProps){
                                         name = "password1" 
                                         minLength={8}
                                         maxLength={64}
-                                        autoComplete = "new-assword" 
+                                        autoComplete = "new-password" 
                                         placeholder="Enter Password"  
                                         value={newPass1}   
                                         onChange={(e) => setNewPass1(e.target.value)}         
