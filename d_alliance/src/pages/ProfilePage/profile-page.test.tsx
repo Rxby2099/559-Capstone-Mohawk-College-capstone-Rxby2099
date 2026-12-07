@@ -150,5 +150,33 @@ describe("Profile Page Testing", () => {
         expect(await screen.findByRole("heading", { name: "Delete Team?" })).toBeInTheDocument();
     });
 
+    test("FFT-30: each popup on the profile page closes", async () => {
+        (fetchTeamsAndCharacters as ReturnType<typeof vi.fn>).mockResolvedValue([team]);
+        render(<MemoryRouter><ProfilePage/></MemoryRouter>);
+        await screen.findByText("Test Team");
+    
+        // change picture popup
+        await userEvent.click(screen.getByRole("button", { name: "Change Picture" }));
+        await userEvent.click(screen.getByRole("button", { name: "Close" }));
+        expect(screen.queryByRole("heading", { name: "Change Picture" })).not.toBeInTheDocument();
+    
+        // edit profile popup
+        await userEvent.click(screen.getByRole("button", { name: "Edit Profile" }));
+        await userEvent.click(screen.getByRole("button", { name: "Close" }));
+        expect(screen.queryByLabelText("New Username:")).not.toBeInTheDocument();
+    
+        // edit team popup
+        await userEvent.click(screen.getByRole("button", { name: "Edit team" }));
+        await userEvent.click(screen.getByRole("button", { name: "Close" }));
+        expect(screen.queryByRole("heading", { level: 1, name: "Test Team" })).not.toBeInTheDocument();
+    
+        // delete team popup
+        await userEvent.click(screen.getByRole("button", { name: "Delete team" }));
+        await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+        expect(screen.queryByRole("heading", { name: "Delete Team?" })).not.toBeInTheDocument();
+    
+        (fetchTeamsAndCharacters as ReturnType<typeof vi.fn>).mockResolvedValue([]);
+    });
+
     
 });

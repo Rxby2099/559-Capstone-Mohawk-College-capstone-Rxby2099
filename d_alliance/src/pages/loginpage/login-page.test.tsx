@@ -29,7 +29,7 @@ describe("Login Page Testing", () => {
     // Login Form specific tests
     describe("Login Form Testing", () => {
         
-        test("Testing to see if the email and password fields are present", () => {
+        test("FFT-17: the login form shows the email and password fields", () => {
             render(<MemoryRouter><LoginPage/></MemoryRouter>);
             expect(screen.getByLabelText("Password:")).toBeInTheDocument();
             expect(screen.getByLabelText("Email:")).toBeInTheDocument();
@@ -37,23 +37,18 @@ describe("Login Page Testing", () => {
 
 
 
-        test("Testing switching tabs to get to the registration form and back", async ()=> {
+        test("FFT-16: switching between the Login and Sign Up tabs shows the right form", async ()=> {
             render(<MemoryRouter><LoginPage/></MemoryRouter>);
-
-            await userEvent.click(
-                screen.getByRole("tab", {
-                    name: "Sign Up"
-                })
-            );
-
-            await userEvent.click(
-                screen.getByRole("tab", {
-                    name: "Login"
-                })
-            );
+        
+            await userEvent.click(screen.getByRole("tab", { name: "Sign Up" }));
+            expect(screen.getByLabelText("Username:")).toBeInTheDocument();
+        
+            await userEvent.click(screen.getByRole("tab", { name: "Login" }));
+            expect(screen.queryByLabelText("Username:")).not.toBeInTheDocument();
+            expect(screen.getByRole("button", { name: "Sign in" })).toBeInTheDocument();
         });
 
-        test("FFT-28: the show password button reveals and hides the login password", async () => {
+        test("FFT-28.1: the show password button reveals and hides the login password", async () => {
             render(<MemoryRouter><LoginPage/></MemoryRouter>);
             const password = screen.getByLabelText("Password:");
             expect(password).toHaveAttribute("type", "password");
@@ -71,7 +66,7 @@ describe("Login Page Testing", () => {
     // Registration Form specific tests
     describe("Registration Form Testing", () => {
 
-        test("Testing to see if the email and password fields are present", async () => {
+        test("FFT-18: the registration form shows the email, username and password fields", async () => {
             render(<MemoryRouter><LoginPage/></MemoryRouter>);
 
             await userEvent.click(
@@ -131,7 +126,7 @@ describe("Login Page Testing", () => {
 
 
 
-        test("Testing a confirmed password that is meant to fail", async () => {
+        test("UT-12: a re-entered password that doesn't match is rejected", async () => {
             render(<MemoryRouter><LoginPage/></MemoryRouter>);
 
             await userEvent.click(
@@ -155,7 +150,7 @@ describe("Login Page Testing", () => {
 
 
 
-        test("Testing a confirmed password that is valid", async () => {
+        test("UT-13: a re-entered password that matches is accepted", async () => {
             render(<MemoryRouter><LoginPage/></MemoryRouter>);
 
             await userEvent.click(
@@ -177,7 +172,7 @@ describe("Login Page Testing", () => {
             expect(screen.getByTitle("errorMsgPass2").textContent).toEqual("");
         });
 
-        test("FFT-28: the show password buttons reveal both sign up passwords", async () => {
+        test("FFT-28.2: the show password buttons reveal both sign up passwords", async () => {
             render(<MemoryRouter><LoginPage/></MemoryRouter>);
             await userEvent.click(screen.getByRole("tab", { name: "Sign Up" }));
         
