@@ -23,7 +23,6 @@ import AdminPage from './pages/AdminPage/admin-page'
 function App() {
 
   return (
-    
     <AuthProvider>
       <BrowserRouter>
         <Routes>
