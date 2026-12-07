@@ -96,7 +96,7 @@ describe("Edit Profile Testing", () => {
         expect(supabase.auth.updateUser).toHaveBeenCalledWith({ password: "NewPass_123" });
     });
 
-    test("FFT-28: the show password buttons reveal each password field", async () => {
+    test("FFT-28.3: the show password buttons reveal each password field", async () => {
         const buttons = screen.getAllByRole("button", { name: "Show password" });
         buttons.forEach(button => fireEvent.click(button));
 

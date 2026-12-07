@@ -35,7 +35,7 @@ function mockApi(totalPages = 1, cardsOk = true) {
  */
 describe("Cards Page Testing", () => {
 
-    test("Testing if character list is displayed", async () => {
+    test("FFT-7: Testing if character list is displayed", async () => {
         (globalThis.fetch as ReturnType<typeof vi.fn>).mockImplementation(async (url: string) => {
             if (url.includes("/categories")) {
                 return { ok: true, json: async () => [] };

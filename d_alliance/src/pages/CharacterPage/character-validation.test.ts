@@ -44,4 +44,13 @@ describe("Character validation testing", () => {
     test("UT-17: a fully valid character passes", () => {
         expect(validateCharacterForm(validForm)).toBe("");
     });
+
+    test("UT-36: a character without a leader skill is rejected", () => {
+        expect(validateCharacterForm({ ...validForm, leaderSkill: "" })).toBe("Leader skill is required");
+    });
+    
+    test("UT-37: a character without a 12 Ki super attack is rejected", () => {
+        expect(validateCharacterForm({ ...validForm, superName: "" }))
+            .toBe("The 12 Ki super attack needs a name and a description");
+    });
 });

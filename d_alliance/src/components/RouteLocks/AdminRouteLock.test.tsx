@@ -42,7 +42,7 @@ describe("Admin Route Lock Testing", () => {
         expect(screen.queryByText("Admin Page")).not.toBeInTheDocument();
     });
 
-    test("admin user can see the admin page", () => {
+    test("SET-4.3: admin user can see the admin page", () => {
         visitAdminPage({ session: { user: { id: 'admin-1' } }, loading: false, isAdmin: true });
 
         expect(screen.getByText("Admin Page")).toBeInTheDocument();

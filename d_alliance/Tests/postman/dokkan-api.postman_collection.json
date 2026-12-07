@@ -288,7 +288,7 @@
         }
       },
       {
-        "name": "APIT-21 Search with no matches returns an empty lists",
+        "name": "APIT-21 Search with no matches returns an empty list",
         "event": [
          {
           "listen": "test",
